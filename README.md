@@ -2,6 +2,8 @@
 
 [Anton Standrik](https://www.alphaxiv.org/@anton-standrik) · alphaXiv AI Track · 16 December 2026 · [BibTeX](papers.bib)
 
+Both papers use the same code and verification files. Cite the [Zenodo archive of commit `523976ec`](https://doi.org/10.5281/zenodo.25305099) for the software (DOI `10.5281/zenodo.25305099`).
+
 The two papers share a representation of reachability by forests. The first uses two forests to answer mincut sensitivity queries. The second asks how many forests are needed when the width of each ancestor set can be larger than two.
 
 | Preprint | Implementation | Lean entry points |

@@ -10,6 +10,11 @@ authors:
     orcid: "https://orcid.org/0009-0004-3091-4951"
 repository-code: "https://github.com/astandrik/fast-mincuts"
 license: MIT
+version: "523976ec"
+commit: "523976ecdcbba043016c10185559baf24637999b"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25305099"
+url: "https://zenodo.org/records/25305099"
 abstract: >-
   C++ and Python implementations, Lean 4 proofs and verification scripts
   for single-source mincut sensitivity queries and forest covers that
