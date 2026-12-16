@@ -1,0 +1,64 @@
+{
+  "all_sides": {
+    "h": 9,
+    "a": 3,
+    "b": 3,
+    "t": 2,
+    "ha": 8,
+    "hb": 8,
+    "ht": 11,
+    "ab": 6,
+    "at": 3,
+    "bt": 3,
+    "hab": 7,
+    "hat": 8,
+    "hbt": 8,
+    "abt": 4,
+    "habt": 5
+  },
+  "values": {
+    "h": 5,
+    "a": 3,
+    "b": 3,
+    "t": 2
+  },
+  "minimum": {
+    "h": [
+      "habt"
+    ],
+    "a": [
+      "a",
+      "at"
+    ],
+    "b": [
+      "b",
+      "bt"
+    ],
+    "t": [
+      "t"
+    ]
+  },
+  "far_with_dummy_source": {
+    "s": "shabt",
+    "h": "habt",
+    "a": "at",
+    "b": "bt",
+    "t": "t"
+  },
+  "parents": {
+    "s": "",
+    "h": "s",
+    "a": "h",
+    "b": "h",
+    "t": "ab"
+  },
+  "endpoints": [
+    "a",
+    "t"
+  ],
+  "common": "sha",
+  "lowest": "a",
+  "halts": "ha",
+  "exclusive": "bt",
+  "decreased": "abt"
+}

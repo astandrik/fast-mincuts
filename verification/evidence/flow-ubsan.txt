@@ -1,0 +1,8 @@
+critical graphs=53 updates=1628 points=9788 flows=218
+n=1 radix=2 all graphs=1 updates=1 points=1 flows=0
+n=2 radix=2 all graphs=2 updates=8 points=16 flows=1
+n=3 radix=2 all graphs=8 updates=72 points=216 flows=10
+n=4 radix=2 all graphs=64 updates=1024 points=4096 flows=144
+n=5 radix=2 all graphs=1024 updates=25600 points=128000 flows=3496
+sampled graphs=80 updates=4177 points=33516 flows=340
+PASS

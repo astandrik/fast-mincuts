@@ -1,0 +1,2 @@
+exhaustive n=7 radix=2 graphs=1866256 updates=59456208 deletion=20264832 insertion=39191376 empty=4509840 splitChecks=118578240 interior=837000 boundary=37211400 passive=24445920 twoLCA=0 lifted=9669360 skeletons=1607444 cycles=20520 proper=12227364 stretched=696990 overlap=6480 equal=6480 maxRuns=3 maxLength=5
+PASS

@@ -1,0 +1,11 @@
+controls passed
+ordered n=0 total=1 accepted=1 rejected3=0 rejectedFork=0 pairs=0 empty=0 one=0 two=0 ties=0 dummy=0 deep=0 forced=0
+ordered n=1 total=1 accepted=1 rejected3=0 rejectedFork=0 pairs=1 empty=0 one=1 two=0 ties=0 dummy=0 deep=0 forced=0
+ordered n=2 total=2 accepted=2 rejected3=0 rejectedFork=0 pairs=8 empty=2 one=6 two=0 ties=0 dummy=0 deep=0 forced=0
+ordered n=3 total=8 accepted=8 rejected3=0 rejectedFork=0 pairs=72 empty=20 one=52 two=0 ties=1 dummy=1 deep=0 forced=0
+ordered n=4 total=64 accepted=63 rejected3=1 rejectedFork=0 pairs=1008 empty=254 one=752 two=2 ties=23 dummy=21 deep=6 forced=0
+ordered n=5 total=1024 accepted=955 rejected3=56 rejectedFork=13 pairs=23875 empty=4962 one=18763 two=150 ties=643 dummy=537 deep=254 forced=20
+ordered n=6 total=32768 accepted=27577 rejected3=3763 rejectedFork=1428 pairs=992772 empty=157890 one=822718 two=12164 ties=28501 dummy=21809 deep=13292 forced=2284
+sampled n=63 total=207 accepted=167 rejected3=0 rejectedFork=40 pairs=202340 empty=24634 one=164494 two=13212 ties=1085 dummy=814 deep=923 forced=258
+long path and paired layers n=4096 passed
+PASS

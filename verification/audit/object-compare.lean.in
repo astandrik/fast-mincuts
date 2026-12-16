@@ -1,0 +1,48 @@
+import Lean
+open Lean
+
+deriving instance BEq for Lean.InductiveVal
+
+/- Stronger than equality of printed signatures. Also compare the compiled
+declarations, expressions with binder names and complete recursor rules. -/
+def sameConstant (a b : ConstantInfo) : Bool :=
+  Expr.equal a.type b.type && match a, b with
+  | .defnInfo x, .defnInfo y => x == y && Expr.equal x.value y.value
+  | .thmInfo x, .thmInfo y => x == y && Expr.equal x.value y.value
+  | .opaqueInfo x, .opaqueInfo y => x == y && Expr.equal x.value y.value
+  | .ctorInfo x, .ctorInfo y => x == y
+  | .inductInfo x, .inductInfo y => x == y
+  | .recInfo x, .recInfo y =>
+    x == y && (x.rules.zip y.rules).all (fun p => Expr.equal p.1.rhs p.2.rhs)
+  | _, _ => false
+
+set_option maxHeartbeats 100000000 in
+run_cmd do
+  let left : System.FilePath := ⟨(← IO.getEnv "LEFT_DIRECTORY").get!⟩
+  let right : System.FilePath := ⟨(← IO.getEnv "RIGHT_DIRECTORY").get!⟩
+  let tmp : System.FilePath := ⟨(← IO.getEnv "COMPARISON_DIRECTORY").get!⟩
+  let pkg := "_private.Lean.Compiler.ModPkgExt.0.Lean.modPkgExt"
+  let modules := (← IO.getEnv "SELECTED_MODULES").get!.splitOn ","
+  for m in modules do
+    let (a, _) ← readModuleData (left / (m ++ ".olean"))
+    let (b, _) ← readModuleData (right / (m ++ ".olean"))
+    unless a.isModule == b.isModule && a.imports == b.imports && a.constNames == b.constNames
+      && a.constants.size == b.constants.size && a.constNames.size == a.constants.size do
+        throwError "Different module, imports or names in {m}"
+    for x in a.constants, y in b.constants do
+      unless sameConstant x y do
+        throwError "Different declarations in {m} at {x.name}"
+    let x := a.entries.filter (fun e => e.1.toString == pkg)
+    let y := b.entries.filter (fun e => e.1.toString == pkg)
+    unless x.size == 1 && y.size == 1 && x[0]!.2.size == 1 && y[0]!.2.size == 1 do
+      throwError "Unexpected package entry in {m}"
+    let named := { a with entries := a.entries.map fun p => if p.1.toString == pkg then y[0]! else p }
+    let direct := { b with entries := b.entries.map fun p => if p.1.toString == pkg then x[0]! else p }
+    saveModuleData (tmp / (m ++ ".named")) m.toName named
+    saveModuleData (tmp / (m ++ ".direct")) m.toName direct
+    let leftExtras := a.entries.map (fun e => (e.1.toString,e.2.size))
+    let rightExtras := b.entries.map (fun e => (e.1.toString,e.2.size))
+    IO.println (Json.mkObj [("file",toJson m), ("constants",toJson a.constants.size),
+      ("aux",toJson (a.extraConstNames==b.extraConstNames)),
+      ("leftOnly",toJson (leftExtras.filter (fun t => !rightExtras.contains t))),
+      ("rightOnly",toJson (rightExtras.filter (fun t => !leftExtras.contains t)))]).compress

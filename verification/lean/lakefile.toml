@@ -1,0 +1,59 @@
+name = "two_forests"
+version = "1.2.0"
+defaultTargets = ["ForestProofs"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "ForestProofs"
+roots = [
+  "WidthPaint",
+  "WidthComponents",
+  "WidthSuffix",
+  "WidthForest",
+  "TwoForests",
+  "CommonBlocks",
+  "MixedLCA",
+  "LCAIndex",
+  "ForkTest",
+  "TieRule",
+  "CutLogic",
+  "TripleCuts",
+  "BoundaryRecord",
+  "CutCone",
+  "Overlap",
+  "AnchorMove",
+  "AnchorQuery",
+  "WholeQuery",
+  "Packing",
+  "CutTraces",
+  "TraceIntervals",
+  "TraceRecords",
+  "SplitQuery",
+  "ConeFormula",
+  "PathBridge",
+  "ResidualWitnesses",
+  "OneFlow",
+  "FanBudget",
+  "WordCones",
+  "WordLower",
+  "BinaryCover",
+  "StableFront",
+  "Strata",
+  "SelectorPath",
+  "LayerPick",
+  "Synchronize",
+  "TwoTargets",
+  "TwoRoutes",
+  "HeightFree",
+  "RankBits",
+  "TargetUpper",
+  "TargetExact",
+  "MincutAudit"
+]

@@ -1,0 +1,7 @@
+passed B=1 intervals so far 1724706
+passed B=2 intervals so far 3440339
+passed B=4 intervals so far 5157274
+passed B=8 intervals so far 6879922
+passed B=16 intervals so far 8609849
+intervals by piece count 0..6: 441650 157911 2285964 1449946 1702591 1485100 1086687
+PASS

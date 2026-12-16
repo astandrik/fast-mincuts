@@ -1,0 +1,26 @@
+[
+  {
+    "roots": 7,
+    "vertices": 133,
+    "arcs": 252,
+    "width": 3,
+    "wedges": 105,
+    "forced_conflicts": 315,
+    "middle_rows": 21,
+    "singleton_slots": 21,
+    "reduced_forest_number": 3,
+    "closed_forest_number": 3
+  },
+  {
+    "roots": 8,
+    "vertices": 204,
+    "arcs": 392,
+    "width": 3,
+    "wedges": 168,
+    "forced_conflicts": 504,
+    "middle_rows": 28,
+    "singleton_slots": 24,
+    "reduced_forest_number": 4,
+    "closed_forest_number": 3
+  }
+]

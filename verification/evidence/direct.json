@@ -1,0 +1,2650 @@
+{
+  "axioms": {
+    "CutRecord.CactusOrder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.Decoded": [],
+    "CutRecord.Ends": [],
+    "CutRecord.FullBelow": [],
+    "CutRecord.Hit": [],
+    "CutRecord.InCone": [],
+    "CutRecord.Peak": [],
+    "CutRecord.Peak.restrict": [],
+    "CutRecord.Present": [],
+    "CutRecord.Runs": [],
+    "CutRecord.Starts": [],
+    "CutRecord.StartsWithin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.Trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.TwoIntervals": [],
+    "CutRecord.dyadic_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.eight_runs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.endpoint_selector": [],
+    "CutRecord.from_intervals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.in_run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.interval_starts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.no_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.overlapping_or": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.peak_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.peak_selector": [],
+    "CutRecord.slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.start_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CutRecord.trace_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Anchor.between": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Barrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Barrier.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Barrier.meet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.below_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.build": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.build_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.build_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.feasible_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.includes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.least": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.row_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.trace_feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Basis.upper_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.ConnectedAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.EqualValues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Far": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Largest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Largest.absorb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Mark.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.MinSide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Network": [],
+    "FastCuts.Node": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Oriented": [],
+    "FastCuts.Oriented.union": [],
+    "FastCuts.Region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Report": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Residual.Closed": [],
+    "FastCuts.Residual.Reach": [],
+    "FastCuts.Residual.least": [],
+    "FastCuts.Residual.with_vertex": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Sep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Ask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.CanIn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.CanOut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Earlier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Faces": [],
+    "FastCuts.Trace.Fiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Match": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.AtEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.agree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.locate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Path.test_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.SplitQuery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Splits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.Want": [],
+    "FastCuts.Trace.WholeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.all_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.ask_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.band_anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.band_between": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.band_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.both_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.chain_oriented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.common_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.delete_cone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.extremes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.gap_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.gap_lifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.gap_suffices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.hi_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.hi_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.in_common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.in_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.least_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.left_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.left_outer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.lo_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.lo_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.meet_fiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.narrow_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.narrow_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.no_common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.oriented_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.out_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.real_of_band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.restrict_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.restrict_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.right_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.right_outer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.samples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.span_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.split_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.split_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.split_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.split_transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.terminal_opt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.tr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.uncross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.value_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Trace.whole_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Unsplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole.convert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole.no_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole.optimal_for": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Whole.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.Witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.anchor_translation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.as_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.belongs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.below_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.cluster": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.cluster_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.convert_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.cost_compl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.count_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.covered_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.crosses": [],
+    "FastCuts.cut_forests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.envelope_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.envelope_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.fixed_orientation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.four_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.in_cluster": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.in_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.inequalities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.insertion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.insertion_rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.largest_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.lift_whole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.member_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.min_diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.min_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.min_from_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.min_inter_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.name": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.name_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.narrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.node_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.optimal_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.optimal_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.peak_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.propagate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.removal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.report_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.report_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.report_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.represented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.restrict_whole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.same_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.strict_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.three_minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.topmost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.two_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.whole_rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.whole_tie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FastCuts.witness_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Anti": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Binary": [],
+    "ForestCost.Covers": [],
+    "ForestCost.Fork": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Graded": [],
+    "ForestCost.Graded.height": [],
+    "ForestCost.Height": [],
+    "ForestCost.Routing.Base.Adj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Adj.rev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Head": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Head.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Head.stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Head.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.InComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.InComp.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.InComp.enlarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.InComp.inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.Painted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.head_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.inherits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.no_triple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.paint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.stable_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.two_paint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Base.walk_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Cap.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Colours": [],
+    "ForestCost.Routing.Front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Front.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Front.persist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Front.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Independent.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Move": [],
+    "ForestCost.Routing.Policy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Progress": [],
+    "ForestCost.Routing.Routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Sufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.UpIn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.Walk": [],
+    "ForestCost.Routing.Wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.after_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.at_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.at_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.barrier_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.before_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.between_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.cap_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.chain_routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.channel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.channel_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.channel_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.channel_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.decreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.downclosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.dual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.dual_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.eligible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.exists_front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.exists_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.extremes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.first_best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.first_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.first_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.follow_until": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.front_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.gone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.ideal_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.imitate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.inevitable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.last_best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.layer_routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.level_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.lifted_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.local_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.marked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.maximal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.named": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.number": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.number_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.on_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.on_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.ordered": [],
+    "ForestCost.Routing.p_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.p_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.paintOf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.painted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.phase": [],
+    "ForestCost.Routing.priority": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.raise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.recursive_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.reduced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.remain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.remain_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.rename": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.rise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.seen_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.seen_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.shadow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.sync": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.tiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.top_info": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.top_of_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.two_apart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.two_routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Routing.universal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.Next": [],
+    "ForestCost.Targets.Serves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.Track": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.View": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.child_member": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.forced_parent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.graded_dag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.hop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.key": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.prefixSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.prefix_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.rank_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.rank_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.root_fork": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.roots_anti": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.roots_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.smaller": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.smaller_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.sparse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.unique_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Targets.visible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.Step": [
+      "propext"
+    ],
+    "ForestCost.Words.Vertex": [],
+    "ForestCost.Words.allWords": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.atWord": [
+      "propext"
+    ],
+    "ForestCost.Words.binary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.choices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.cone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.fewer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.follow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.fork": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.graded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.key": [
+      "propext"
+    ],
+    "ForestCost.Words.pair_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.palette": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.shorter": [
+      "propext"
+    ],
+    "ForestCost.Words.support": [
+      "propext"
+    ],
+    "ForestCost.Words.swap": [
+      "propext"
+    ],
+    "ForestCost.Words.unique_parent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.Words.width_key": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.binary_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.binary_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.bit_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.enlarge": [],
+    "ForestCost.few_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.height_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.limit": [],
+    "ForestCost.limit_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.loss": [
+      "propext"
+    ],
+    "ForestCost.palette_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.union_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ForestCost.weaken": [],
+    "TwoForests.Active": [],
+    "TwoForests.Active.enlarge": [],
+    "TwoForests.Apart": [],
+    "TwoForests.Apart.rev": [],
+    "TwoForests.Both": [
+      "propext"
+    ],
+    "TwoForests.Both.on_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Both.path": [
+      "propext"
+    ],
+    "TwoForests.Both.prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Both.same": [
+      "propext"
+    ],
+    "TwoForests.BothEdge": [
+      "propext"
+    ],
+    "TwoForests.Candidate": [
+      "propext"
+    ],
+    "TwoForests.Candidate.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Canonical": [
+      "propext"
+    ],
+    "TwoForests.Connected": [],
+    "TwoForests.Connected.back": [],
+    "TwoForests.Connected.enlarge": [],
+    "TwoForests.Connected.inside": [],
+    "TwoForests.Cross": [
+      "propext"
+    ],
+    "TwoForests.Cross.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Cross.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Edge": [
+      "propext"
+    ],
+    "TwoForests.Entry": [
+      "propext"
+    ],
+    "TwoForests.Entry.to_shared": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Entry.unique": [
+      "propext"
+    ],
+    "TwoForests.Fork": [],
+    "TwoForests.Fork.link": [],
+    "TwoForests.Fork.rev": [],
+    "TwoForests.Highest": [],
+    "TwoForests.Hub": [
+      "propext"
+    ],
+    "TwoForests.Hub.move": [
+      "propext"
+    ],
+    "TwoForests.Hub.stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Hub.unique": [
+      "propext"
+    ],
+    "TwoForests.Induces": [],
+    "TwoForests.Join": [],
+    "TwoForests.Join.rev": [],
+    "TwoForests.Join.unique": [],
+    "TwoForests.Link": [],
+    "TwoForests.Link.rev": [],
+    "TwoForests.LocalTwo": [],
+    "TwoForests.Lowest": [],
+    "TwoForests.Lowest.rev": [],
+    "TwoForests.Narrow": [],
+    "TwoForests.On": [
+      "propext"
+    ],
+    "TwoForests.On.both_iff": [
+      "propext"
+    ],
+    "TwoForests.On.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.On.concat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.On.cover": [
+      "propext"
+    ],
+    "TwoForests.On.flip": [
+      "propext"
+    ],
+    "TwoForests.On.self": [
+      "propext"
+    ],
+    "TwoForests.On.suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Painting": [
+      "propext"
+    ],
+    "TwoForests.Parents": [],
+    "TwoForests.Parents.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Parents.path_le": [],
+    "TwoForests.Paths": [],
+    "TwoForests.Paths.exact_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Paths.feasible": [],
+    "TwoForests.Paths.first": [],
+    "TwoForests.Paths.first_unique": [],
+    "TwoForests.Paths.missing": [],
+    "TwoForests.Paths.missing_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Paths.test": [],
+    "TwoForests.Paths.test_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Priority": [
+      "propext"
+    ],
+    "TwoForests.Private": [],
+    "TwoForests.Private.cross": [],
+    "TwoForests.Proper": [],
+    "TwoForests.Represents": [],
+    "TwoForests.Selected": [
+      "propext"
+    ],
+    "TwoForests.Tie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.child": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.colors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.earliest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.links": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.old": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.rev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Tie.walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Together": [
+      "propext"
+    ],
+    "TwoForests.Together.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.Together.rev": [
+      "propext"
+    ],
+    "TwoForests.Together.segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.actual_child": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.agrees": [],
+    "TwoForests.below_join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.both_parents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.canonical_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.colors_equal": [],
+    "TwoForests.cover_is_arc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.cross_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.dag_two_forests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.entry_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.fork_record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.four_candidates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.hub_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.inherit_record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.lca_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.minimal_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.natural_assignment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.next_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.no_skip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.one_parent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.paint_cone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.paint_finset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.painting_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.parents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.path_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.previous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.red_child_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.red_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.representation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.selected_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.shared_neighbor": [
+      "propext"
+    ],
+    "TwoForests.shared_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.single_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.somePriority": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.stable_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.tie_rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.tree_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.two_forests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoForests.walk_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "dependencies": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "fresh_replay": "replaying MincutAudit with --fresh",
+  "index_sha256": "fbcaac00f57014ec8efa52852d3304492cd5c9e781d9ff336219c851ec9d2020",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "local_objects_at_start": 0,
+  "manifest_sha256": "38014e7e7b9b8dc433bd03f55d44ae51f7b47b2e0859ab2a7d4d3aa56610e152",
+  "modules": {
+    "AnchorMove": {
+      "direct_imports": [
+        "Overlap"
+      ],
+      "object_sha256": "6f3a095853ed2c19ebf022d36f8ddf5b77500d1fe0778b8c954005bb0e8a9780",
+      "source_sha256": "d8bde080ba1a2ed176b0a1d600175700ea1105397a0df7a05683fbc443420a57"
+    },
+    "AnchorQuery": {
+      "direct_imports": [
+        "CutCone",
+        "AnchorMove",
+        "LCAIndex"
+      ],
+      "object_sha256": "8e8fe1ec56e1830ffb82d3808f0b55fcbb4dba01f959480854d9b231b2588dcc",
+      "source_sha256": "4514e87075c7bf7e2f49ddbb142a8bef45cd383a2f075cda6f970d3351b73d0e"
+    },
+    "BinaryCover": {
+      "direct_imports": [
+        "WordLower",
+        "Mathlib.Data.Fintype.BigOperators"
+      ],
+      "object_sha256": "3af7ed3c267ef8cedd5df6b1e2f1cbfcfebad7a793255d86aa03e7bea3941bba",
+      "source_sha256": "f5cf9a7ab1a147853479abf05f37d2c7286b58c39596998cc3601b985d5d909d"
+    },
+    "BoundaryRecord": {
+      "direct_imports": [
+        "TripleCuts",
+        "WidthPaint"
+      ],
+      "object_sha256": "2a2121936563a4439cf66f9e33aa28da70fb16421f83c0240ea136be997d3372",
+      "source_sha256": "79462396867ac6dae0f80cd5aa4a20d39558d021a97f7370635f65bd6fd74b13"
+    },
+    "CommonBlocks": {
+      "direct_imports": [
+        "TwoForests"
+      ],
+      "object_sha256": "dddb0984b429758ffe8b9de4ef869a9f117ef8d707533fd2c0c0b4903d81f1de",
+      "source_sha256": "ab907e1bbe802c034c08870d8cf84c80cfd580382559c82e035eb893d834eaf4"
+    },
+    "ConeFormula": {
+      "direct_imports": [
+        "SplitQuery",
+        "WholeQuery"
+      ],
+      "object_sha256": "ed4fc58b84728c00f861a8fb4f4772b7a3430f6499284d8a1dbf8afc1f1f23e9",
+      "source_sha256": "9cbd40dba367e5035687ea5dc474130a8dc0304a3daeda28a8e4938b100bae53"
+    },
+    "CutCone": {
+      "direct_imports": [
+        "BoundaryRecord",
+        "TwoForests"
+      ],
+      "object_sha256": "c3915dc9ba095bb40255139c5d1b75c0a7356230f043a40f439991458e347d35",
+      "source_sha256": "8c9f9e584cb7d5052446ae18c7a5148ea3c72aac3fb1c655e0f9132ef1f8e918"
+    },
+    "CutLogic": {
+      "direct_imports": [
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Finset.Max"
+      ],
+      "object_sha256": "2003fcc828ada1aa28b7145c2a044f82b525e7a199b03fd764228c10e3d0d939",
+      "source_sha256": "d2d06f679eb04e3154c65c0d8893f44e853b52485d8b2f2a19373d5bcd4b7ea9"
+    },
+    "CutTraces": {
+      "direct_imports": [
+        "AnchorQuery"
+      ],
+      "object_sha256": "60f80ae7893934d64f1f4af484f95dc39528f714e92afe4a75aacf2c0a080c68",
+      "source_sha256": "a5d574834096b5a071d44a930ae8468b2e0ce91b35ce76bbfc473ca7890b1f4f"
+    },
+    "FanBudget": {
+      "direct_imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Finset.Prod"
+      ],
+      "object_sha256": "53590e705c9176e0f1090b70e7b0db9c6b27af4dc1fddec71a64e795b84a1c4e",
+      "source_sha256": "7644a0f25f7a48a6ea2d9eb2c8713a43a97480a12d9c5c306f1c583d74817970"
+    },
+    "ForkTest": {
+      "direct_imports": [
+        "LCAIndex"
+      ],
+      "object_sha256": "cfaa09e1228197a9554f75ef1acc0f4a73f23c85c309a56f066a2f42e468e980",
+      "source_sha256": "6f30f474ebf5fefc388c06e271c1bfd9cbf15f47d60bd5584a8f0aa3681ad1fc"
+    },
+    "HeightFree": {
+      "direct_imports": [
+        "Synchronize",
+        "TwoRoutes"
+      ],
+      "object_sha256": "eb829d0ed281c5ff58fa55fd6f9c9e20c67a87da41e0f4fc0c653fd1ac968a3b",
+      "source_sha256": "3ac13ed74b93b5a1fe475cc27de0631f84fb7c26783adba0f2481569e82b2236"
+    },
+    "LCAIndex": {
+      "direct_imports": [
+        "MixedLCA"
+      ],
+      "object_sha256": "827bcf4d722e4ae6072fe541849268c72f635196a3de7242d3ec7d24a069920d",
+      "source_sha256": "9b48b949cdc5cc1fec575ec5db87f5ac82c8ad83dff209af2dae0647ae47ac58"
+    },
+    "LayerPick": {
+      "direct_imports": [
+        "SelectorPath"
+      ],
+      "object_sha256": "d49ac5f9c2be0eb177092826b90c709b4420a98be11317bc913db0c7c01bc5f8",
+      "source_sha256": "afe59ebbe892b21d48d4a238a14858c2212d1ca12e4aba12f45ded14ff4fc680"
+    },
+    "MincutAudit": {
+      "direct_imports": [
+        "TieRule",
+        "Packing",
+        "PathBridge",
+        "OneFlow",
+        "HeightFree",
+        "TargetExact"
+      ],
+      "object_sha256": "a2ffae46f1f6718cdb5c1bafc358883096a2b8b035e0ad52b8622dd7db9c5570",
+      "source_sha256": "a4306158a1eeff2c98ee379b2f8cfbcbd661f82ca60c29f7c6bcb836af90f12a"
+    },
+    "MixedLCA": {
+      "direct_imports": [
+        "CommonBlocks"
+      ],
+      "object_sha256": "c13d38b5e5bd1ac0aa86874150ffccb34b3af568088361487e737c8a09880539",
+      "source_sha256": "068d60ae4fdf745a5196dab470fce26b5dace37fdbdf01560909f2df62097337"
+    },
+    "OneFlow": {
+      "direct_imports": [
+        "ResidualWitnesses"
+      ],
+      "object_sha256": "a2dfc81880233a5a63aeccd430306158db8a2738e4162a15ba04f2fbed92813e",
+      "source_sha256": "cd27310743ce0a893265b1b7ba48bea85ad75237cac4986cf7c87d06789f0ba0"
+    },
+    "Overlap": {
+      "direct_imports": [
+        "TripleCuts"
+      ],
+      "object_sha256": "18a3d888ebcddfd18b1742ad3b3617fe1a3d2271ea6d144efb019e5463a12f99",
+      "source_sha256": "be3cc04d36dd55672d087f6cdf102af64722f901dcec41a41ba0d9ebdc4a5f83"
+    },
+    "Packing": {
+      "direct_imports": [
+        "AnchorQuery",
+        "Mathlib.Data.Finset.Card"
+      ],
+      "object_sha256": "8782a23b2797697461680f409cac603ee55d5c8c644b1492202a4197f0d257e6",
+      "source_sha256": "f0357f04e858c3bd555bb451bd947dda72731579ef890b8f16e610b6283331bc"
+    },
+    "PathBridge": {
+      "direct_imports": [
+        "ConeFormula"
+      ],
+      "object_sha256": "8006b08af50e1d902f0820703b973f894a3f37745f59e886d76978a0a5fedfd6",
+      "source_sha256": "17104006ac345d254337824d556343f85a37033b41be3934dcd12f00943bbad0"
+    },
+    "RankBits": {
+      "direct_imports": [
+        "StableFront",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "object_sha256": "1c53a4eac79a353e12098f3707d867ac86957cde9cf65ada5d8beec6d717bea7",
+      "source_sha256": "f279425dffbf5e067dd556bfce7b6b35ef7851fec226ab6451f4f42d93aedf09"
+    },
+    "ResidualWitnesses": {
+      "direct_imports": [
+        "CutTraces",
+        "Mathlib.Data.Fintype.Option"
+      ],
+      "object_sha256": "0bad4d067fed8d0b1715430a78c0de696ae9fc1382bafc3be847aaaf111dc95a",
+      "source_sha256": "0cdce9138d0bad1313282c4c24fbd4c51b25da88b79b817633aca9f28daa2d56"
+    },
+    "SelectorPath": {
+      "direct_imports": [
+        "Strata"
+      ],
+      "object_sha256": "6950b63bd7571f4807db2f4b3ea6af8fe0736d2e914d2bc287c632af6713ab61",
+      "source_sha256": "721143b27f09e797981c15813f7560ccfe82871c6de5f8dab963a07ecf72f388"
+    },
+    "SplitQuery": {
+      "direct_imports": [
+        "TraceRecords"
+      ],
+      "object_sha256": "dfc90397e8dfb2187cc732da16166d69c89163c485cdaa87da98f1fac64f416a",
+      "source_sha256": "82c70d6baa21436032f90213baa59a3ee6ba80746eac825c8c779c95dfbc9dfd"
+    },
+    "StableFront": {
+      "direct_imports": [
+        "BinaryCover",
+        "TwoForests"
+      ],
+      "object_sha256": "1d661b8d6ff766969a508974fd6b70c9587e37aaf4e7c9d03201db5231484451",
+      "source_sha256": "bfff9b7e15f2e6a2bcc66c42ed729dded86ffb7de9014427d4af24548a6750f5"
+    },
+    "Strata": {
+      "direct_imports": [
+        "StableFront"
+      ],
+      "object_sha256": "c24360c7e41be2a99ba8b262d952e5d5194c3036e4a89274f56449d45f13786e",
+      "source_sha256": "cd747e8009e22a4f8109f21ccdae10336fc2f9e4fdb1287be21eff659f7306d0"
+    },
+    "Synchronize": {
+      "direct_imports": [
+        "LayerPick"
+      ],
+      "object_sha256": "cd69c64b87ca918ccb35349b03fb31d57c9fdaf8ccab30599ea960de9b51fd09",
+      "source_sha256": "96792c013edff5e71d30ccfd8b996cdb9a793907365c84af6d32a4be2bfd6cdc"
+    },
+    "TargetExact": {
+      "direct_imports": [
+        "TargetUpper"
+      ],
+      "object_sha256": "8492bcdb78981e4d23bcf7cd7194ca606a6b7429709650c21bfb6fcbdeff3558",
+      "source_sha256": "ddaa3c5474fd9cec339ba8494fd7d780707eca2201b6a32e83acfe10bffb312e"
+    },
+    "TargetUpper": {
+      "direct_imports": [
+        "RankBits"
+      ],
+      "object_sha256": "10ca74915755fca5378bdfd0b8f6135ceaa1dd48b2820f7cd4bb70c5fdb5f743",
+      "source_sha256": "efba232789627bd27331420e1cd1573c21c71e792a2efb38ef085f37fda8a6c6"
+    },
+    "TieRule": {
+      "direct_imports": [
+        "ForkTest"
+      ],
+      "object_sha256": "0b424417a6ae94f7d1e5daeb760bec9e51f76229fe22846f7aab9dd1bc34ed61",
+      "source_sha256": "636b77aaaa8f0e205d58cf5be7712f4e7f7187acf6a8ab4948bf0fcd37647020"
+    },
+    "TraceIntervals": {
+      "direct_imports": [
+        "CutTraces"
+      ],
+      "object_sha256": "9f3767b788e967b3b9158b46326758a99da1ad0dc282d77d188e8a95893c3a7e",
+      "source_sha256": "089ad0425e0b9525a279a0549fe9a79a15c89acbdadcda9ad2df7ff09dd89bf6"
+    },
+    "TraceRecords": {
+      "direct_imports": [
+        "TraceIntervals"
+      ],
+      "object_sha256": "6d4b9737fe3806fcb6e962cfff0599d9f5b2aa5361dc8168fb3ff4f3f49e1bc8",
+      "source_sha256": "63ee120351715dd7a5bc9b0dc4d9d3977f8f92d3841ca616e99bc3732f075210"
+    },
+    "TripleCuts": {
+      "direct_imports": [
+        "CutLogic"
+      ],
+      "object_sha256": "9887bc9ec12b0a31dc3fce48a66bf5d4ec470a918542cfa959d420c27df4acdd",
+      "source_sha256": "a912d437aa243e51e77427f1e634193020ea41ac82e5fcda8ca9ca98bf9884d3"
+    },
+    "TwoForests": {
+      "direct_imports": [
+        "WidthForest"
+      ],
+      "object_sha256": "246300ee3251c6353b6854d1518eeebd4458eebbe909ca5d9a9b17260926cb57",
+      "source_sha256": "c4b031e77df9eaf3d80525de5c76f82f4faaf9cdcf2914c2fcad11143388e246"
+    },
+    "TwoRoutes": {
+      "direct_imports": [
+        "TwoTargets"
+      ],
+      "object_sha256": "289113f445565169b819637cdd4e77af0f18c432a8a49df8734f9762b5463acd",
+      "source_sha256": "bce958c8a723e69efc0bca2e2899d5d7d678b65223e004b69c7c7afb60203813"
+    },
+    "TwoTargets": {
+      "direct_imports": [
+        "SelectorPath",
+        "Mathlib.Data.Fintype.Option"
+      ],
+      "object_sha256": "90a99b1c038d0b6a0798de95310f7324c17885d78d6256feae6aa296e0809a17",
+      "source_sha256": "aad16a560b4dfac8d237527b0bd7128a2d43cb38a1702390a2c23940963e1281"
+    },
+    "WholeQuery": {
+      "direct_imports": [
+        "AnchorQuery"
+      ],
+      "object_sha256": "a026830a1f0146b255a373aeb9583145171e28aa6f3f14c64bdbec453dfcac3a",
+      "source_sha256": "f06ad667a163e334674c71f6269e7a39bfe5464074266554390255b090daa7ee"
+    },
+    "WidthComponents": {
+      "direct_imports": [
+        "WidthPaint"
+      ],
+      "object_sha256": "07034bc0918da7fc94fd0c7f47f0ba2fe70003a94686dfa88df396044927ee03",
+      "source_sha256": "2fa21e80212276082965ccebe5ef19faae8c80facac8ef56f8d789ca158989a4"
+    },
+    "WidthForest": {
+      "direct_imports": [
+        "WidthSuffix"
+      ],
+      "object_sha256": "32f06f36daac46e69b55af6033892fdf7c7b4e85e2f32906613ae94fd75b403f",
+      "source_sha256": "8d5c878ecca4d2a677e559636c2cef3d6814767846278593848aa5ef081e71ca"
+    },
+    "WidthPaint": {
+      "direct_imports": [
+        "Mathlib.Order.Extension.Linear",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Sets",
+        "Mathlib.Order.Cover",
+        "Mathlib.Logic.Relation"
+      ],
+      "object_sha256": "7f0c491e41e870842dcc77ed87170827b122d690e4572e0c070bae2c3d125813",
+      "source_sha256": "3f4cef3b9238d748a615b679ca166720fe021a05206d68e0f5be59f1fc58dcf2"
+    },
+    "WidthSuffix": {
+      "direct_imports": [
+        "WidthComponents"
+      ],
+      "object_sha256": "cbde263d2379751fd007c7c3b024b74031852f83564f6ec9763e3f46d5c84d07",
+      "source_sha256": "3c1eb81ea43a06b3b16a1a288f23113e38259e2f438bac8a07a85a3bb00995da"
+    },
+    "WordCones": {
+      "direct_imports": [
+        "Mathlib.Data.Set.Finite.List",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.List.Infix",
+        "Mathlib.Logic.Relation"
+      ],
+      "object_sha256": "256980d273208867a51ec58c4f3c3906c460f4c1dd8dfd3789031011b4a6cea4",
+      "source_sha256": "d5343de64c92b0c6499c730908e5c5a3441e74cb506d09ada3f6c006449e05d3"
+    },
+    "WordLower": {
+      "direct_imports": [
+        "FanBudget",
+        "WordCones"
+      ],
+      "object_sha256": "e7e124b8cd8666f8bb469c6dc6b32a1867d4f528cfa89aee03c9fd8ece111ab0",
+      "source_sha256": "86071f6534b5463c6d9fb565846cd0ab19cc82b057b0fdd0358c3352f7c17a6a"
+    }
+  },
+  "parser_rejections": 9,
+  "replayed_by_leanchecker": [
+    "AnchorMove",
+    "AnchorQuery",
+    "BinaryCover",
+    "BoundaryRecord",
+    "CommonBlocks",
+    "ConeFormula",
+    "CutCone",
+    "CutLogic",
+    "CutTraces",
+    "FanBudget",
+    "ForkTest",
+    "HeightFree",
+    "LCAIndex",
+    "LayerPick",
+    "MincutAudit",
+    "MixedLCA",
+    "OneFlow",
+    "Overlap",
+    "Packing",
+    "PathBridge",
+    "RankBits",
+    "ResidualWitnesses",
+    "SelectorPath",
+    "SplitQuery",
+    "StableFront",
+    "Strata",
+    "Synchronize",
+    "TargetExact",
+    "TargetUpper",
+    "TieRule",
+    "TraceIntervals",
+    "TraceRecords",
+    "TripleCuts",
+    "TwoForests",
+    "TwoRoutes",
+    "TwoTargets",
+    "WholeQuery",
+    "WidthComponents",
+    "WidthForest",
+    "WidthPaint",
+    "WidthSuffix",
+    "WordCones",
+    "WordLower"
+  ]
+}

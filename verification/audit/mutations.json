@@ -1,0 +1,308 @@
+[
+  [
+    "reverse cone",
+    0,
+    "localTwo e ↔",
+    "localTwo (Function.swap e) ↔"
+  ],
+  [
+    "reverse certificate",
+    0,
+    "certificate e) :=",
+    "certificate (Function.swap e)) :="
+  ],
+  [
+    "acyclicity dropped",
+    0,
+    "(∀ a b, ReflTransGen e a b → ReflTransGen e b a → a = b) → ",
+    ""
+  ],
+  [
+    "forget equivalence",
+    0,
+    "localTwo e ↔ certificate e",
+    "localTwo e → certificate e"
+  ],
+  [
+    "non-strict value",
+    1,
+    "l < k",
+    "l ≤ k"
+  ],
+  [
+    "wrong direction",
+    1,
+    "l < k",
+    "k < l"
+  ],
+  [
+    "changed side family",
+    1,
+    "change ((x,y)::E)",
+    "change E"
+  ],
+  [
+    "wrong edge",
+    1,
+    "minAt ((x,y)::E)",
+    "minAt ((x,u)::E)"
+  ],
+  [
+    "unrelated destination",
+    1,
+    "minAt E s u l",
+    "minAt E s y l"
+  ],
+  [
+    "drop edge existence",
+    2,
+    "( (x,y) ∈ G ∨ (y,x) ∈ G) → ",
+    ""
+  ],
+  [
+    "exchange pivots",
+    2,
+    "splitTest M u x y a b",
+    "splitTest M u x y b a"
+  ],
+  [
+    "cluster gate dropped",
+    2,
+    "M ≠ nodeOf G s s → ",
+    ""
+  ],
+  [
+    "reverse cone inclusion",
+    2,
+    "M.val ⊆ farthest G s u",
+    "farthest G s u ⊆ M.val"
+  ],
+  [
+    "require an unlisted assumption",
+    2,
+    "lowest M x y →",
+    "lowest M x y → False →"
+  ],
+  [
+    "change removal to tie",
+    3,
+    "t < r ↔",
+    "t = r ↔"
+  ],
+  [
+    "conjoin the two cases",
+    3,
+    " ∨ wholeTest",
+    " ∧ wholeTest"
+  ],
+  [
+    "drop the unsplit alternative",
+    3,
+    " ∨ wholeTest M u a b",
+    ""
+  ],
+  [
+    "move the second pivot",
+    3,
+    "pivot M y b",
+    "pivot M x b"
+  ],
+  [
+    "drop source guard",
+    4,
+    "u ≠ s → ",
+    ""
+  ],
+  [
+    "reverse the forced sides",
+    4,
+    "points C A B",
+    "points C B A"
+  ],
+  [
+    "discard mandatory source side",
+    4,
+    "joinRows G s u A",
+    "joinRows G s u B"
+  ],
+  [
+    "require only one admissible inclusion",
+    4,
+    "∀ x ∈ A, possible",
+    "∃ x ∈ A, possible"
+  ],
+  [
+    "drop first-terminal inclusion",
+    5,
+    "u ∈ A → ",
+    ""
+  ],
+  [
+    "switch tested node and set",
+    5,
+    "price G M.val",
+    "price G A"
+  ],
+  [
+    "shift extremal height",
+    6,
+    "witness h",
+    "witness (h+1)"
+  ],
+  [
+    "add height constraint",
+    7,
+    "narrow r k →",
+    "narrow r k → (∀ u v w, r u v → r v w → False) →"
+  ],
+  [
+    "reduce the palette",
+    7,
+    "Fin (bound k)",
+    "Fin k"
+  ],
+  [
+    "reverse local view",
+    7,
+    "narrow r k",
+    "narrow (Function.swap r) k"
+  ],
+  [
+    "omit width",
+    7,
+    "narrow r k → ",
+    ""
+  ],
+  [
+    "missing trace",
+    8,
+    "D.Nonempty → ",
+    ""
+  ],
+  [
+    "mismatched trace",
+    8,
+    "sample G s M D",
+    "sample G s M (terms M)"
+  ],
+  [
+    "wrong mask on x",
+    9,
+    "e < p ∧ hit D e",
+    "e ≤ p ∧ hit D e"
+  ],
+  [
+    "wrong start on y",
+    9,
+    "edgeInterval hit D q n",
+    "edgeInterval hit D p n"
+  ],
+  [
+    "omit order of hit",
+    9,
+    "edgeInterval hit D i j",
+    "edgeInterval hit D 0 n"
+  ],
+  [
+    "wrong proper subpath",
+    10,
+    "F.n F.p F.q F.l F.r",
+    "F.n F.q F.p F.l F.r"
+  ],
+  [
+    "left right aggregation reversed",
+    10,
+    "F.n F.p F.q F.l F.r",
+    "F.n F.p F.q F.r F.l"
+  ],
+  [
+    "binary factor reduced",
+    11,
+    "Fin (2^h)",
+    "Fin (2^h-1)"
+  ],
+  [
+    "parent multiplicity",
+    11,
+    "x = a ∨ x = b",
+    "x = a ∧ x = b"
+  ],
+  [
+    "shift grading test",
+    11,
+    "l y < l x",
+    "l y ≤ l x"
+  ],
+  [
+    "restricted bound too small",
+    12,
+    "Fin (2^h)",
+    "Fin (2^h - 1)"
+  ],
+  [
+    "one more visible",
+    12,
+    ".card ≤ h+1",
+    ".card ≤ h+2"
+  ],
+  [
+    "unrestricted instead of targeted",
+    12,
+    "toward r R f",
+    "forest r f"
+  ],
+  [
+    "reverse visibility",
+    12,
+    "visible r R v",
+    "visible (Function.swap r) R v"
+  ],
+  [
+    "omit antichain",
+    13,
+    "independent r R → ",
+    ""
+  ],
+  [
+    "wrong antichain exponent",
+    13,
+    "Fin (2^h)",
+    "Fin (2^(h+1))"
+  ],
+  [
+    "change target",
+    13,
+    "toward r R f",
+    "toward r ∅ f"
+  ],
+  [
+    "lower off by one",
+    14,
+    "(2^h)",
+    "(2^h-1)"
+  ],
+  [
+    "constant fallback",
+    14,
+    "(2^h)",
+    "0"
+  ],
+  [
+    "wrong height",
+    14,
+    "rootInstance h ",
+    "rootInstance (h+1) "
+  ],
+  [
+    "65 additional explicit hypotheses",
+    7,
+    "0 < k →",
+    "0 < k → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → True → "
+  ],
+  [
+    "65 additional bundled hypotheses",
+    7,
+    "0 < k →",
+    "0 < k → extra (fun _ ↦ True) →"
+  ]
+]

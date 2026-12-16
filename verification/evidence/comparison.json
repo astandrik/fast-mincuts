@@ -1,0 +1,271 @@
+{
+  "archive_sha256": "4022cd3ade197b89db22c91f6f78a1deda6a454647639438993343f74f347071",
+  "changed_proof_rejected": true,
+  "extension": "_private.Lean.Compiler.ModPkgExt.0.Lean.modPkgExt",
+  "left_sha256": "df09316f5a532f0e59fb0ccb6c1405e89649f3ce0c87d6cb223b987573328618",
+  "probe_sha256": "987a335010b4fc8603c89a799451e5e4de5045a6b3647ae6b6b11fe35fcf8d5f",
+  "records": {
+    "AnchorMove": {
+      "direct_to_lake_sha256": "caba1d998f02a7e3f1c20b691176a63ad9813ed3852a40afa7c5356ed8ebabd9",
+      "lake_to_direct_sha256": "6f3a095853ed2c19ebf022d36f8ddf5b77500d1fe0778b8c954005bb0e8a9780",
+      "records": 12,
+      "size_delta": 96
+    },
+    "AnchorQuery": {
+      "direct_to_lake_sha256": "bf3f283f10441d46eff7f5e3904fbef8c0948c49fd57462c679c8506fb08abe1",
+      "lake_to_direct_sha256": "8e8fe1ec56e1830ffb82d3808f0b55fcbb4dba01f959480854d9b231b2588dcc",
+      "records": 17,
+      "size_delta": 96
+    },
+    "BinaryCover": {
+      "direct_to_lake_sha256": "d804323d7a15e389ce58661bee4ea99ec5aff766998169aa14150ac5cac37d30",
+      "lake_to_direct_sha256": "3af7ed3c267ef8cedd5df6b1e2f1cbfcfebad7a793255d86aa03e7bea3941bba",
+      "records": 13,
+      "size_delta": 96
+    },
+    "BoundaryRecord": {
+      "direct_to_lake_sha256": "ce62dc75922229d343ac07e7b5b4fa7f8806bbc8b9940df5c044980a5238373e",
+      "lake_to_direct_sha256": "2a2121936563a4439cf66f9e33aa28da70fb16421f83c0240ea136be997d3372",
+      "records": 24,
+      "size_delta": 96
+    },
+    "CommonBlocks": {
+      "direct_to_lake_sha256": "925c0a3960a8469de0a0746de4c2c214c2fc59c89cc19583b5ad33427e18c2b3",
+      "lake_to_direct_sha256": "dddb0984b429758ffe8b9de4ef869a9f117ef8d707533fd2c0c0b4903d81f1de",
+      "records": 17,
+      "size_delta": 96
+    },
+    "ConeFormula": {
+      "direct_to_lake_sha256": "7f453a24c88484ea0e9a01e42a4b33f452850084eed85eb4fbb31939a8355cf7",
+      "lake_to_direct_sha256": "ed4fc58b84728c00f861a8fb4f4772b7a3430f6499284d8a1dbf8afc1f1f23e9",
+      "records": 10,
+      "size_delta": 96
+    },
+    "CutCone": {
+      "direct_to_lake_sha256": "70585c26c6cfb1fd3dd379f63c8f942ea61afbabbbd226cd96d2e785dfcb7fff",
+      "lake_to_direct_sha256": "c3915dc9ba095bb40255139c5d1b75c0a7356230f043a40f439991458e347d35",
+      "records": 28,
+      "size_delta": 48
+    },
+    "CutLogic": {
+      "direct_to_lake_sha256": "6838615e1fddcab777cedad4b1c242a6c1a563854b769f6c844bcbcd284afe49",
+      "lake_to_direct_sha256": "2003fcc828ada1aa28b7145c2a044f82b525e7a199b03fd764228c10e3d0d939",
+      "records": 34,
+      "size_delta": 96
+    },
+    "CutTraces": {
+      "direct_to_lake_sha256": "12edc35cb677af42d2a60b49451228b2c3551d978dac3db3c13545834e59b901",
+      "lake_to_direct_sha256": "60f80ae7893934d64f1f4af484f95dc39528f714e92afe4a75aacf2c0a080c68",
+      "records": 19,
+      "size_delta": 96
+    },
+    "FanBudget": {
+      "direct_to_lake_sha256": "b0469ce4b31787af130616c2662e8ed9a8dfd7aafd912d4a14abcbf6f07a260d",
+      "lake_to_direct_sha256": "53590e705c9176e0f1090b70e7b0db9c6b27af4dc1fddec71a64e795b84a1c4e",
+      "records": 27,
+      "size_delta": 96
+    },
+    "ForkTest": {
+      "direct_to_lake_sha256": "ee85bb00eb7b3ac70e147f718cc5b601e8e14268937159b92743b01d2b177590",
+      "lake_to_direct_sha256": "cfaa09e1228197a9554f75ef1acc0f4a73f23c85c309a56f066a2f42e468e980",
+      "records": 37,
+      "size_delta": 96
+    },
+    "HeightFree": {
+      "direct_to_lake_sha256": "542cf4e4b3ef71cfb436b3177271d955afe90331c61abd092fcd11b0130e2185",
+      "lake_to_direct_sha256": "eb829d0ed281c5ff58fa55fd6f9c9e20c67a87da41e0f4fc0c653fd1ac968a3b",
+      "records": 28,
+      "size_delta": 96
+    },
+    "LCAIndex": {
+      "direct_to_lake_sha256": "b7dcefb72f1a002bce08b2c7298036a123ab0b53a5c043c2c7eb9e009d6a1cb2",
+      "lake_to_direct_sha256": "827bcf4d722e4ae6072fe541849268c72f635196a3de7242d3ec7d24a069920d",
+      "records": 7,
+      "size_delta": 96
+    },
+    "LayerPick": {
+      "direct_to_lake_sha256": "5f3e03940e5e3c60dd89a49b300247f47d95b6d2f7e47278f2e66c592154a113",
+      "lake_to_direct_sha256": "d49ac5f9c2be0eb177092826b90c709b4420a98be11317bc913db0c7c01bc5f8",
+      "records": 20,
+      "size_delta": 96
+    },
+    "MincutAudit": {
+      "direct_to_lake_sha256": "b26a2c108a15a3544b92c450ee7a3efd91eb6a18a9cada0ca9f775cc83018bd5",
+      "lake_to_direct_sha256": "a2ffae46f1f6718cdb5c1bafc358883096a2b8b035e0ad52b8622dd7db9c5570",
+      "records": 0,
+      "size_delta": 96
+    },
+    "MixedLCA": {
+      "direct_to_lake_sha256": "6748fe74112f1060fccfcb0026686a2ee094a3b444169232c27cea24b8ebba0a",
+      "lake_to_direct_sha256": "c13d38b5e5bd1ac0aa86874150ffccb34b3af568088361487e737c8a09880539",
+      "records": 15,
+      "size_delta": 96
+    },
+    "OneFlow": {
+      "direct_to_lake_sha256": "f9aae6e48eb58cde16e1ca071edf028a40c7a174b73a321d7b7144ff7b4c000f",
+      "lake_to_direct_sha256": "a2dfc81880233a5a63aeccd430306158db8a2738e4162a15ba04f2fbed92813e",
+      "records": 14,
+      "size_delta": 96
+    },
+    "Overlap": {
+      "direct_to_lake_sha256": "7df195ee7c727d9b083898a7344fa4fc447122fa284a5e571ae7c6ef0882c739",
+      "lake_to_direct_sha256": "18a3d888ebcddfd18b1742ad3b3617fe1a3d2271ea6d144efb019e5463a12f99",
+      "records": 13,
+      "size_delta": 96
+    },
+    "Packing": {
+      "direct_to_lake_sha256": "36b36724f9853fd34bc06c93cc27da7e53ceb113209b52f678f69b09c07e50ee",
+      "lake_to_direct_sha256": "8782a23b2797697461680f409cac603ee55d5c8c644b1492202a4197f0d257e6",
+      "records": 16,
+      "size_delta": 96
+    },
+    "PathBridge": {
+      "direct_to_lake_sha256": "bf9536147dca1d28e9f355ebc9467002d98027bf3d6ae3be534451f1758e906a",
+      "lake_to_direct_sha256": "8006b08af50e1d902f0820703b973f894a3f37745f59e886d76978a0a5fedfd6",
+      "records": 46,
+      "size_delta": 96
+    },
+    "RankBits": {
+      "direct_to_lake_sha256": "baa3848abf7061866c8db6b6259ccaa26666a2cb4776ea612940bd3b546a93d0",
+      "lake_to_direct_sha256": "1c53a4eac79a353e12098f3707d867ac86957cde9cf65ada5d8beec6d717bea7",
+      "records": 15,
+      "size_delta": 96
+    },
+    "ResidualWitnesses": {
+      "direct_to_lake_sha256": "2463529a424ca858e0b3c817bed9322031a7242f8071fa3cc5ea2918dd52ea10",
+      "lake_to_direct_sha256": "0bad4d067fed8d0b1715430a78c0de696ae9fc1382bafc3be847aaaf111dc95a",
+      "records": 11,
+      "size_delta": 96
+    },
+    "SelectorPath": {
+      "direct_to_lake_sha256": "16d8557da162f1df0f59cefa7754f82c9e2c07a491b9a342ba8f586f43aa0165",
+      "lake_to_direct_sha256": "6950b63bd7571f4807db2f4b3ea6af8fe0736d2e914d2bc287c632af6713ab61",
+      "records": 19,
+      "size_delta": 96
+    },
+    "SplitQuery": {
+      "direct_to_lake_sha256": "91d3417c5985107498f4532bbe12c265a3945ea4e5b5eb7b56232b95b3616634",
+      "lake_to_direct_sha256": "dfc90397e8dfb2187cc732da16166d69c89163c485cdaa87da98f1fac64f416a",
+      "records": 8,
+      "size_delta": 96
+    },
+    "StableFront": {
+      "direct_to_lake_sha256": "6c4b9461a43967336f746a941b8e8d121fe5ccce65e26c6ba87d97f44d448e0d",
+      "lake_to_direct_sha256": "1d661b8d6ff766969a508974fd6b70c9587e37aaf4e7c9d03201db5231484451",
+      "records": 32,
+      "size_delta": 96
+    },
+    "Strata": {
+      "direct_to_lake_sha256": "30164e2554bade44ea314b32b296a8243302e08a6db41f4760960796f4d82af8",
+      "lake_to_direct_sha256": "c24360c7e41be2a99ba8b262d952e5d5194c3036e4a89274f56449d45f13786e",
+      "records": 39,
+      "size_delta": 96
+    },
+    "Synchronize": {
+      "direct_to_lake_sha256": "28b72d5a3ba727a07ef4cd3b12b7a4c6c4fdbb33a37b6828a0f9a0d57d2198f3",
+      "lake_to_direct_sha256": "cd69c64b87ca918ccb35349b03fb31d57c9fdaf8ccab30599ea960de9b51fd09",
+      "records": 14,
+      "size_delta": 96
+    },
+    "TargetExact": {
+      "direct_to_lake_sha256": "4109d310d0440ed6671ea840118ced8f6cefddbcce276b451126e07de6097a05",
+      "lake_to_direct_sha256": "8492bcdb78981e4d23bcf7cd7194ca606a6b7429709650c21bfb6fcbdeff3558",
+      "records": 15,
+      "size_delta": 96
+    },
+    "TargetUpper": {
+      "direct_to_lake_sha256": "95be94768d90de6ff71cd6ca2804717305a52e4922447be684f0ee7492e02f5f",
+      "lake_to_direct_sha256": "10ca74915755fca5378bdfd0b8f6135ceaa1dd48b2820f7cd4bb70c5fdb5f743",
+      "records": 9,
+      "size_delta": 96
+    },
+    "TieRule": {
+      "direct_to_lake_sha256": "cc4e0b1199a772f747dfa23c1abd54b85dca3b2f2ecfe631f8f30cc476afb529",
+      "lake_to_direct_sha256": "0b424417a6ae94f7d1e5daeb760bec9e51f76229fe22846f7aab9dd1bc34ed61",
+      "records": 15,
+      "size_delta": 96
+    },
+    "TraceIntervals": {
+      "direct_to_lake_sha256": "e0116002729e1caac8e60b28adb8211de6c82507ec85d599c3295c10752d5ffa",
+      "lake_to_direct_sha256": "9f3767b788e967b3b9158b46326758a99da1ad0dc282d77d188e8a95893c3a7e",
+      "records": 18,
+      "size_delta": 96
+    },
+    "TraceRecords": {
+      "direct_to_lake_sha256": "d7b71cd47efeed2dc31b9fb20453d7b2ee50c03ab2eb5f88c31b22e30d4cb07b",
+      "lake_to_direct_sha256": "6d4b9737fe3806fcb6e962cfff0599d9f5b2aa5361dc8168fb3ff4f3f49e1bc8",
+      "records": 14,
+      "size_delta": 96
+    },
+    "TripleCuts": {
+      "direct_to_lake_sha256": "9d6b2101e70245907bc82f0880c65879b1962280e9f970f9e7a6cc48846291e6",
+      "lake_to_direct_sha256": "9887bc9ec12b0a31dc3fce48a66bf5d4ec470a918542cfa959d420c27df4acdd",
+      "records": 28,
+      "size_delta": 96
+    },
+    "TwoForests": {
+      "direct_to_lake_sha256": "616e2bbcb9c966f6f63aa2e59f77c9587f137f63e0301606af849b23b0979613",
+      "lake_to_direct_sha256": "246300ee3251c6353b6854d1518eeebd4458eebbe909ca5d9a9b17260926cb57",
+      "records": 7,
+      "size_delta": 48
+    },
+    "TwoRoutes": {
+      "direct_to_lake_sha256": "f0c2230f0ce5605343dcfd6f6489309a3ec3d2b43fe19b1cdc8132d94d706b07",
+      "lake_to_direct_sha256": "289113f445565169b819637cdd4e77af0f18c432a8a49df8734f9762b5463acd",
+      "records": 12,
+      "size_delta": 96
+    },
+    "TwoTargets": {
+      "direct_to_lake_sha256": "54b84e5311af161619213d19fd43ae3c8ec56844da572c61696a985a342d8180",
+      "lake_to_direct_sha256": "90a99b1c038d0b6a0798de95310f7324c17885d78d6256feae6aa296e0809a17",
+      "records": 25,
+      "size_delta": 96
+    },
+    "WholeQuery": {
+      "direct_to_lake_sha256": "2f88c64aaba78bd9dbed895f02d2dee8b8cde2ae6408a0090dc6d18b53a4b84d",
+      "lake_to_direct_sha256": "a026830a1f0146b255a373aeb9583145171e28aa6f3f14c64bdbec453dfcac3a",
+      "records": 7,
+      "size_delta": 96
+    },
+    "WidthComponents": {
+      "direct_to_lake_sha256": "7965a6330d2b5481d100c78840ba4aa04dfcec478506d2a7e13ad46a0358da4b",
+      "lake_to_direct_sha256": "07034bc0918da7fc94fd0c7f47f0ba2fe70003a94686dfa88df396044927ee03",
+      "records": 16,
+      "size_delta": 96
+    },
+    "WidthForest": {
+      "direct_to_lake_sha256": "8cb1ed4da5e63bdbd05e543d5b698c76858703d56b50aadf2f25781dff9b9fca",
+      "lake_to_direct_sha256": "32f06f36daac46e69b55af6033892fdf7c7b4e85e2f32906613ae94fd75b403f",
+      "records": 8,
+      "size_delta": 96
+    },
+    "WidthPaint": {
+      "direct_to_lake_sha256": "b1c2b12ec8fb8c88940d78f6eb6a019478aa8b820be61cba6e61edf16ac5b108",
+      "lake_to_direct_sha256": "7f0c491e41e870842dcc77ed87170827b122d690e4572e0c070bae2c3d125813",
+      "records": 30,
+      "size_delta": 96
+    },
+    "WidthSuffix": {
+      "direct_to_lake_sha256": "fe0ffe87413ed435c4a6a2115346c4277d98d47812493fed0b44027f1b29b922",
+      "lake_to_direct_sha256": "cbde263d2379751fd007c7c3b024b74031852f83564f6ec9763e3f46d5c84d07",
+      "records": 30,
+      "size_delta": 96
+    },
+    "WordCones": {
+      "direct_to_lake_sha256": "9eeab97cbd0cf0e1771c9d28e7f33da45b2de3bda9f973b2b58f890303cfcaf3",
+      "lake_to_direct_sha256": "256980d273208867a51ec58c4f3c3906c460f4c1dd8dfd3789031011b4a6cea4",
+      "records": 47,
+      "size_delta": 96
+    },
+    "WordLower": {
+      "direct_to_lake_sha256": "60377c47e47cd20e04f100c4896866fd127f1eda1e89c032d00561dd3f5dde3f",
+      "lake_to_direct_sha256": "e7e124b8cd8666f8bb469c6dc6b32a1867d4f528cfa89aee03c9fd8ece111ab0",
+      "records": 6,
+      "size_delta": 96
+    }
+  },
+  "right_sha256": "74685befbaa32b855035e58a622b66c7d94018c547cc5890d596f0af672b7bff",
+  "scope_sha256": "b75dc0300ad4a3887fd532b9c85abbb8946657c2080e5da5bd385d4345828724",
+  "script_sha256": "de991f9df8b5027109c85ee005e206f3d37e9a0bf3ddaf2b344711b7fefea2e0",
+  "toolchain": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

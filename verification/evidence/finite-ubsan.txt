@@ -1,0 +1,7 @@
+fixtures graphs=18 updates=1167 deletion=191 insertion=976 empty=0 splitChecks=3398 interior=0 boundary=7025 passive=24 twoLCA=2 lifted=30 skeletons=16 cycles=10 proper=1732 stretched=2 overlap=2 equal=0 maxRuns=1 maxLength=10
+exhaustive n=2 radix=2 graphs=1 updates=2 deletion=1 insertion=1 empty=0 splitChecks=0 interior=0 boundary=0 passive=0 twoLCA=0 lifted=0 skeletons=0 cycles=0 proper=0 stretched=0 overlap=0 equal=0 maxRuns=0 maxLength=0
+exhaustive n=3 radix=2 graphs=4 updates=21 deletion=9 insertion=12 empty=0 splitChecks=12 interior=0 boundary=15 passive=0 twoLCA=0 lifted=0 skeletons=3 cycles=0 proper=6 stretched=0 overlap=0 equal=0 maxRuns=1 maxLength=1
+exhaustive n=4 radix=2 graphs=38 updates=372 deletion=144 insertion=228 empty=12 splitChecks=366 interior=0 boundary=372 passive=66 twoLCA=0 lifted=24 skeletons=31 cycles=0 proper=138 stretched=0 overlap=0 equal=0 maxRuns=2 maxLength=2
+exhaustive n=5 radix=2 graphs=728 updates=11420 deletion=4140 insertion=7280 empty=624 splitChecks=15288 interior=120 boundary=11470 passive=2880 twoLCA=0 lifted=1224 skeletons=631 cycles=12 proper=4000 stretched=60 overlap=0 equal=0 maxRuns=2 maxLength=3
+random graphs=200 updates=6182 deletion=2021 insertion=4161 empty=368 splitChecks=9036 interior=67 boundary=2039 passive=2762 twoLCA=0 lifted=1128 skeletons=139 cycles=0 proper=684 stretched=38 overlap=0 equal=0 maxRuns=2 maxLength=3
+PASS

@@ -1,0 +1,11 @@
+critical graphs=53 updates=1628 points=9788 flows=218
+n=1 radix=2 all graphs=1 updates=1 points=1 flows=0
+n=2 radix=2 all graphs=2 updates=8 points=16 flows=1
+n=3 radix=2 all graphs=8 updates=72 points=216 flows=10
+n=4 radix=2 all graphs=64 updates=1024 points=4096 flows=144
+n=5 radix=2 all graphs=1024 updates=25600 points=128000 flows=3496
+n=6 radix=2 all graphs=32768 updates=1179648 points=7077888 flows=151320
+n=5 radix=3 all graphs=59049 updates=1673055 points=8365275 flows=229416
+sampled graphs=2000 updates=110667 points=905594 flows=9106
+structured beyond one machine word n=81 pathFlows=80 incidenceFlows=80
+PASS

@@ -1,0 +1,7 @@
+rejected=3
+sourceFacing=35 missingComplement=28 recoveredByBasis=28
+graphs=83934 nodes=203061 skeletons=56841 cycles=550 maxCycles=2 canonical=93102
+traces=312859 fullSides=371578 samples=367886 orderedTests=9390686 point=270577 path=38878
+directedTests=2057820 formulas=740958 active=296862 pivotChanges=24262 twoLCA=2 subpaths=2175588
+coneChecks=2336398 gapHits=396992 overlapHits=344 wholeHits=116792 rankTests=503503 sharedRanks=2530 constraints=152651610
+PASS

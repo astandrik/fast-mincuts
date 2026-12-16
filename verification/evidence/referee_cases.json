@@ -1,0 +1,79 @@
+{
+  "anchor": {
+    "far": {
+      "1": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "2": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "3": [
+        3,
+        4
+      ],
+      "4": [
+        3,
+        4
+      ]
+    },
+    "destination": 2,
+    "failed": [
+      4,
+      2
+    ],
+    "original": [
+      2,
+      4
+    ],
+    "converted": [
+      2
+    ],
+    "value": 3
+  },
+  "pruning": {
+    "edge": [
+      0,
+      1
+    ],
+    "pairs": 8,
+    "active": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "hierarchy": [
+    {
+      "n": 4,
+      "graphs": 38,
+      "failed_edges": 144,
+      "changed_pairs": 504
+    },
+    {
+      "n": 5,
+      "graphs": 728,
+      "failed_edges": 4140,
+      "changed_pairs": 19140
+    },
+    {
+      "n": 6,
+      "graphs": 26704,
+      "failed_edges": 214200,
+      "changed_pairs": 1216920
+    }
+  ]
+}

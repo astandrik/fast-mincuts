@@ -1,0 +1,32 @@
+name: Reproducibility
+
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      exhaustive:
+        type: boolean
+        default: false
+        description: Repeat all enumerations through seven vertices
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare sources with the published ZIP and test three corruptions
+        run: python3 -IB check_bundle.py
+      - name: Build the C++ programs and check the short suite
+        run: python3 -IB verification/run_tests.py --cxx clang++
+      - name: Repeat short checks with the undefined-behaviour sanitizer
+        run: python3 -IB verification/run_tests.py --cxx clang++ --ubsan
+      - name: Exhaustive tests
+        if: github.event_name == 'workflow_dispatch' && inputs.exhaustive
+        run: python3 -IB verification/run_tests.py --cxx clang++ --all

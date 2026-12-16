@@ -1,0 +1,4 @@
+# Preserve the published byte hashes across checkouts.
+* text=auto eol=lf
+*.pdf binary
+*.zip binary

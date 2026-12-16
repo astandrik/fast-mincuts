@@ -1,0 +1,271 @@
+import MincutAudit
+
+/- Independent consumer. No module of the package imports this file. -/
+namespace Manuscript
+open Relation
+variable {V : Type} [Fintype V]
+
+/-- The input is just an arc relation and an acyclicity test. -/
+def localTwo (e : V → V → Prop) : Prop :=
+  ∀ x a b c, ReflTransGen e a x → ReflTransGen e b x → ReflTransGen e c x →
+    ReflTransGen e a b ∨ ReflTransGen e b a ∨
+    ReflTransGen e a c ∨ ReflTransGen e c a ∨
+    ReflTransGen e b c ∨ ReflTransGen e c b
+
+def certificate (e : V → V → Prop) : Prop :=
+  ∃ f : Bool → V → V → Prop,
+    (∀ b x y, f b x y → e y x ∧ x ≠ y ∧
+        ∀ z, ReflTransGen e y z → ReflTransGen e z x → z = x ∨ z = y) ∧
+    (∀ b x y z, f b x y → f b x z → y = z) ∧
+    ∀ x y, ReflTransGen e y x ↔ (ReflTransGen (f false) x y ∨ ReflTransGen (f true) x y)
+
+theorem graph_statement (e : V → V → Prop)
+    (acyclic : ∀ a b, ReflTransGen e a b → ReflTransGen e b a → a = b) :
+    localTwo e ↔ certificate e := by
+  let _ord : PartialOrder V :=
+    { le := fun a b => ReflTransGen e b a
+      le_refl := fun _ => .refl
+      le_trans := fun _ _ _ u v => v.trans u
+      le_antisymm := fun _ _ u v => acyclic _ _ v u }
+  have ind : TwoForests.Induces e := fun _ _ => Iff.rfl
+  have tr : localTwo e ↔ TwoForests.LocalTwo V := by
+    constructor
+    · intro h x a b c xa xb xc ab ac bc
+      rcases h x a b c xa xb xc with u | u | u | u | u | u
+      · exact ab.2 u
+      · exact ab.1 u
+      · exact ac.2 u
+      · exact ac.1 u
+      · exact bc.2 u
+      exact bc.1 u
+    · intro h x a b c xa xb xc
+      by_contra t
+      simp only [not_or] at t
+      obtain ⟨x1,x2,x3,x4,x5,x6⟩ := t
+      exact h x xa xb xc ⟨x2,x1⟩ ⟨x4,x3⟩ ⟨x6,x5⟩
+  rw [tr,TwoForests.dag_two_forests ind]
+  constructor
+  · rintro ⟨f,h,sub,g⟩
+    refine ⟨f,?_,fun b _ _ _ hy hz => (h b).2 hy hz,?_⟩
+    · intro b x y t
+      have edge := (h b).1 t
+      refine ⟨sub _ _ _ t,edge.1.ne,?_⟩
+      intro z yz zx
+      have lower : x ≤ z := zx
+      have upper : z ≤ y := yz
+      by_cases k : z = x
+      · exact Or.inl k
+      exact .inr (upper.eq_or_lt.resolve_right (edge.2 (lt_of_le_of_ne lower (Ne.symm k))))
+    · intro x y
+      rw [g x y]
+      constructor
+      · rintro ⟨b,k⟩
+        cases b
+        · exact .inl k
+        exact .inr k
+      exact fun o => o.elim (fun k => ⟨false,k⟩) (fun k => ⟨true,k⟩)
+  · rintro ⟨f,sub,unique,g⟩
+    refine ⟨f,?_,fun b x y t => (sub b x y t).1,?_⟩
+    · intro b
+      refine ⟨?_,fun _ _ _ u v => unique b _ _ _ u v⟩
+      intro x y t
+      obtain ⟨arc,ne,cover⟩ := sub b x y t
+      refine ⟨lt_of_le_of_ne (show x ≤ y from .single arc) ne,?_⟩
+      intro z xz zy
+      exact (cover z zy.le xz.le).elim xz.ne.symm zy.ne
+    · intro x y
+      rw [g x y]
+      constructor
+      · exact fun o => o.elim (fun k => ⟨false,k⟩) (fun k => ⟨true,k⟩)
+      rintro ⟨b,k⟩
+      cases b
+      · exact .inl k
+      exact .inr k
+
+open FastCuts
+def minAt (E : List (V × V)) (s u : V) (m : ℕ) :=
+  ∃ A : Set V, u ∈ A ∧ s ∉ A ∧
+    (∀ B : Set V, u ∈ B → s ∉ B → cost E A ≤ cost E B) ∧ cost E A = m
+
+def change (E : List (V × V)) (s u x y : V) :=
+  ∃ A : Set V, u ∈ A ∧ s ∉ A ∧
+    (∀ B : Set V, u ∈ B → s ∉ B → cost E A ≤ cost E B) ∧
+    ((x ∈ A ∧ y ∉ A) ∨ (y ∈ A ∧ x ∉ A))
+
+omit [Fintype V] in
+theorem failure {E : List (V × V)} {s u x y : V} {k l : ℕ}
+    (m : minAt ((x,y)::E) s u k) (n : minAt E s u l) : l < k ↔ change ((x,y)::E) s u x y := by
+  obtain ⟨A,i,j,z,rfl⟩ := m
+  obtain ⟨B,h,p,q,rfl⟩ := n
+  have a : Value ((x,y)::E) s u (cost ((x,y)::E) A) := ⟨A,⟨i,j,z⟩,rfl⟩
+  have b : Value E s u (cost E B) := ⟨B,⟨h,p,q⟩,rfl⟩
+  rw [removal a b]
+  constructor
+  · rintro ⟨W,⟨w,y',x'⟩,v⟩
+    exact ⟨W,w,y',x',v⟩
+  rintro ⟨W,w,y',x',v⟩
+  exact ⟨W,⟨w,y',x'⟩,v⟩
+
+#print axioms Manuscript.graph_statement
+#print axioms Manuscript.failure
+
+/- Cut definitions below duplicate the mathematical conditions without
+importing the implementation predicates as the reader's definitions. -/
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3200000
+
+abbrev Graph (V : Type) := List (V × V)
+
+def xy (A : Set V) (x y : V) := (x ∈ A ∧ y ∉ A) ∨ (y ∈ A ∧ x ∉ A)
+def price (G : Graph V) (A : Set V) :=
+  G.countP fun e ↦ decide (xy A e.1 e.2)
+def side (G : Graph V) (s u : V) (A : Set V) :=
+  u ∈ A ∧ s ∉ A ∧ ∀ B : Set V, u ∈ B → s ∉ B → price G A ≤ price G B
+def optimum (G : Graph V) (s u : V) (A : Set V) :=
+  xy A s u ∧ ∀ B, xy B s u → price G A ≤ price G B
+def value (G : Graph V) (s u : V) (k : ℕ) := ∃ A, side G s u A ∧ price G A = k
+def possible (G : Graph V) (s u x : V) := ∃ A, side G s u A ∧ x ∈ A
+def farthest (G : Graph V) (s u : V) : Set V :=
+  if u = s then Set.univ else {x | possible G s u x}
+abbrev NodeOf (G : Graph V) (s : V) := ↥(Set.range (farthest G s))
+def nodeOf (G : Graph V) (s u : V) : NodeOf G s := ⟨_,u,rfl⟩
+def terms {G : Graph V} {s : V} (M : NodeOf G s) := {v | nodeOf G s v = M}
+
+def lowest {G : Graph V} {s : V} (M : NodeOf G s) (x y : V) :=
+  farthest G s x ⊆ M.val ∧ farthest G s y ⊆ M.val ∧
+    ∀ W : NodeOf G s, farthest G s x ⊆ W.val → farthest G s y ⊆ W.val → W.val ⊆ M.val → W = M
+def pivot {G : Graph V} {s : V} (M : NodeOf G s) (x a : V) :=
+  a = x ∨ (farthest G s x ⊆ farthest G s a ∧ farthest G s a ⊂ M.val)
+def points (A P Q : Set V) := P ⊆ A ∧ ∀ z ∈ Q, z ∉ A
+def reports (G : Graph V) (s u : V) (P Q : Set V) :=
+  ∃ A, side G s u A ∧ (points A P Q ∨ points A Q P)
+def split (T A : Set V) := (T ∩ A).Nonempty ∧ (T \ A).Nonempty
+def run (G : Graph V) (s u : V) (T : Set V) (F : Set V → Prop) (A B : Set V) :=
+  (∃ D, F D) ∧ reports G s u (A ∪ {z ∈ T | ∀ D, F D → z ∈ D})
+    (B ∪ (T \ {z ∈ T | ∃ D, F D ∧ z ∈ D}))
+
+def splitTest {G : Graph V} {s : V} (M : NodeOf G s) (u x y a b : V) :=
+  let T := terms M
+  let ok := fun W ↦ split T W ∧ price G W = price G M.val
+  let accepts := fun D ↦ ∃ W, ok W ∧ T ∩ W = D ∧ x ∈ W ∧ y ∉ W
+  let altX := fun D ↦ ∃ W, ok W ∧ T ∩ W = D ∧ a ∉ W
+  let altY := fun D ↦ ∃ W, ok W ∧ T ∩ W = D ∧ b ∈ W
+  let m := run G s u T (fun D ↦ accepts D ∧ ¬altX D ∧ ¬altY D) ∅ ∅
+  let o := run G s u T (fun D ↦ accepts D ∧ altX D ∧ altY D) ∅ ∅
+  let i := run G s u T (fun D ↦ accepts D ∧ altX D) {a} ∅
+  let j := run G s u T (fun D ↦ accepts D ∧ altY D) ∅ {b}
+  m ∨ (o ∧ i ∧ j) ∨ (¬o ∧ (i ∨ j))
+
+def wholeTest {G : Graph V} {s : V} (M : NodeOf G s) (u a b : V) :=
+  let T := terms M
+  let before := fun i j ↦ ∃ W, (T ⊆ W ∧ s ∉ W ∧ price G W = price G M.val) ∧ i ∈ W ∧ j ∉ W
+  (before a b ∧ reports G s u T {b}) ∨ (before b a ∧ reports G s u T {a})
+
+def joinRows (G : Graph V) (s u : V) (A : Set V) :=
+  {y | ∃ x ∈ insert u A, ∀ H, side G s u H → x ∈ H → y ∈ H}
+
+def bound : ℕ → ℕ
+  | 0 => 1
+  | 1 => 1
+  | 2 => 2
+  | n+3 => 4 * ((n+3) * (bound (n+2) * bound (n+2)))
+
+def narrow (r : V → V → Prop) (k : ℕ) :=
+  ∀ v (S : Finset V), (∀ x ∈ S, ReflTransGen r v x) →
+    (∀ x ∈ S, ∀ y ∈ S, ReflTransGen r x y → x = y) → S.card ≤ k
+
+def forest (r : V → V → Prop) {d : ℕ} (f : Fin d → V → V → Prop) :=
+  (∀ i x y, f i x y → r x y) ∧
+    (∀ i x y z, f i x y → f i x z → y = z) ∧
+    ∀ x y, ReflTransGen r x y ↔ ∃ i, ReflTransGen (f i) x y
+
+def witness (h : ℕ) :=
+  ∃ (V : Type) (_ : Fintype V) (r : V → V → Prop),
+    (∃ l : V → ℕ, (∀ x, l x ≤ h) ∧ ∀ x y, r x y → l x = l y + 1) ∧
+    (∀ v, ∃ a b, ∀ x, r v x → x = a ∨ x = b) ∧ narrow r (h+1) ∧
+    ∀ d : ℕ, (∃ f : Fin d → V → V → Prop, forest r f) ↔ 2^h ≤ d
+
+
+theorem same_bound : bound = ForestCost.limit := by
+  funext k
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    match k with
+    | 0 | 1 | 2 => rfl
+    | n+3 => rw [bound,ForestCost.limit,ih (n+2) (by omega)]
+
+theorem global_result : ∀ {V : Type} [Fintype V] (r : V → V → Prop) {k : ℕ}, 0 < k → (∀ x, ¬r x x) → (∀ x y, ReflTransGen r x y → ReflTransGen r y x → x = y) → narrow r k → ∃ f : Fin (bound k) → V → V → Prop, forest r f := by
+  rw [same_bound]
+  exact @ForestCost.height_free
+
+#print axioms Manuscript.global_result
+
+def realizes {G : Graph V} {s : V} (M : NodeOf G s) (W D : Set V) :=
+  (split (terms M) W ∧ price G W = price G M.val) ∧ terms M ∩ W = D
+
+def Xside {G : Graph V} {s : V} (M : NodeOf G s) (x y : V) (D : Set V) :=
+  ∃ W, (split (terms M) W ∧ price G W = price G M.val) ∧
+    terms M ∩ W = D ∧ x ∈ W ∧ y ∉ W
+
+def variableOn {G : Graph V} {s : V} (M : NodeOf G s) (z : V) (D : Set V) :=
+  (∃ W, (split (terms M) W ∧ price G W = price G M.val) ∧ terms M ∩ W = D ∧ z ∈ W) ∧
+  (∃ W, (split (terms M) W ∧ price G W = price G M.val) ∧ terms M ∩ W = D ∧ z ∉ W)
+
+def realTrace {G : Graph V} {s : V} (M : NodeOf G s) (D : Set V) := ∃ W, realizes M W D
+def edgeInterval (hit : Set V → ℕ → Prop) (D : Set V) (i j : ℕ) :=
+  ∃ e, i ≤ e ∧ e < j ∧ hit D e
+def pathAnswer (G : Graph V) (s u a b : V) (n p q : ℕ) (l r : ℕ → Set V) :=
+  let part := fun (i j : ℕ) A B ↦ i < j ∧ reports G s u (A ∪ l i) (B ∪ r (j-1))
+  let gap := part p q ∅ ∅
+  let overlap := part q p ∅ ∅
+  let ax := part 0 p {a} ∅
+  let ay := part q n ∅ {b}
+  gap ∨ (overlap ∧ ax ∧ ay) ∨ (¬overlap ∧ (ax ∨ ay))
+
+def leaf {G : Graph V} {s : V} (M : NodeOf G s) (D U : Set V) :=
+  terms M ∩ U = D ∧ s ∉ U ∧ price G U = price G M.val
+def hold (a : Option V) (W : Set V) := ∀ z, a = some z → z ∈ W
+def sample (G : Graph V) (s : V) (M : NodeOf G s) (D : Set V) :=
+  ∃ f : Finset (Set V), f.card ≤ Fintype.card V + 1 ∧ (∀ W ∈ f, leaf M D W) ∧
+    ∀ (i : Option V) (B : Set V),
+      (∃ W, leaf M D W ∧ hold i W ∧ ∀ z ∈ B, z ∉ W) ↔
+      (∃ W ∈ f, hold i W ∧ ∀ z ∈ B, z ∉ W)
+
+def independent (r : V → V → Prop) (R : Finset V) :=
+  ∀ x ∈ R, ∀ y ∈ R, ReflTransGen r x y → x = y
+
+def visible (r : V → V → Prop) (R : Finset V) (v : V) :=
+  R.filter fun x ↦ ReflTransGen r v x ∧ v ≠ x
+
+def toward (r : V → V → Prop) (R : Finset V) {d : ℕ} (f : Fin d → V → V → Prop) :=
+  (∀ i x y, f i x y → r x y) ∧
+  (∀ i x y z, f i x y → f i x z → y = z) ∧
+  ∀ v x, x ∈ R → (ReflTransGen r v x ↔ ∃ i, ReflTransGen (f i) v x)
+
+def beginnings (r : V → V → Prop) := Finset.univ.filter fun x ↦ ∀ y, ¬r x y
+
+def rootInstance (h n : ℕ) :=
+  ∃ (V : Type) (_ : Fintype V) (r : V → V → Prop),
+    (∃ l : V → ℕ, (∀ x, l x ≤ h) ∧ ∀ x y, r x y → l x = l y + 1) ∧
+    (∀ v, ∃ a b, ∀ x, r v x → x = a ∨ x = b) ∧ narrow r (h+1) ∧ independent r (beginnings r) ∧
+    ∀ d : ℕ, (∃ f : Fin d → V → V → Prop, toward r (beginnings r) f) ↔ n ≤ d
+
+def extra (P : Fin 65 → Prop) := ∀ i, P i
+example : ∀ {V : Type} [Fintype V] (e : V → V → Prop), (∀ a b, ReflTransGen e a b → ReflTransGen e b a → a = b) → (localTwo e ↔ certificate e) := @graph_statement
+example : ∀ {V : Type} {E : List (V × V)} {s u x y : V} {k l : ℕ}, minAt ((x,y)::E) s u k → minAt E s u l → (l < k ↔ change ((x,y)::E) s u x y) := @failure
+example : ∀ {V : Type} {G : Graph V} {s u x y a b : V} {M : NodeOf G s} [Fintype V], ( (x,y) ∈ G ∨ (y,x) ∈ G) → lowest M x y → M ≠ nodeOf G s s → pivot M x a → pivot M y b → M.val ⊆ farthest G s u → ((∃ U, optimum G s u U ∧ split (terms M) U ∧ xy U x y) ↔ splitTest M u x y a b) := @Trace.split_formula
+example : ∀ {V : Type} {G : Graph V} {s u x y a b : V} [Fintype V] {r t : ℕ} {M : NodeOf ((x,y)::G) s}, value ((x,y)::G) s u r → value G s u t → lowest M x y → M ≠ nodeOf ((x,y)::G) s s → pivot M x a → pivot M y b → M.val ⊆ farthest ((x,y)::G) s u → (t < r ↔ splitTest M u x y a b ∨ wholeTest M u a b) := @Trace.delete_cone
+example : ∀ {V : Type} {G : Graph V} {s u : V} {A B : Set V} [Fintype V], u ≠ s → ((∃ C, side G s u C ∧ points C A B) ↔ (∀ x ∈ A, possible G s u x) ∧ ∀ y ∈ B, y ∉ joinRows G s u A) := @Basis.feasible_iff
+example : ∀ {V : Type} {G : Graph V} {s u : V} {A B : Set V} [Fintype V] {M : NodeOf G s}, M ≠ nodeOf G s s → u ∈ terms M → u ∈ A → ((∃ C, price G C = price G M.val ∧ s ∉ C ∧ points C A B) ↔ (∀ x ∈ A, possible G s u x) ∧ ∀ y ∈ B, y ∉ joinRows G s u A) := @Basis.trace_feasible
+example : ∀ h, witness h := ForestCost.binary_exact
+example : ∀ {V : Type} [Fintype V] (r : V → V → Prop) {k : ℕ}, 0 < k → (∀ x, ¬r x x) → (∀ x y, ReflTransGen r x y → ReflTransGen r y x → x = y) → narrow r k → ∃ f : Fin (bound k) → V → V → Prop, forest r f := @global_result
+example : ∀ {V : Type} {G : Graph V} {s : V} {M : NodeOf G s} {D : Set V} [Fintype V], M ≠ nodeOf G s s → D.Nonempty → sample G s M D := @Trace.samples
+example : ∀ {V : Type} {G : Graph V} {s : V} {M : NodeOf G s} {x y a b : V} (n p q : ℕ), 0 < n → p ≤ n → q ≤ n → ∀ l r : ℕ → Set V, (∀ i < n, l i ⊆ terms M ∧ r i ⊆ terms M ∧ (l i).Nonempty ∧ (r i).Nonempty) → ∀ hit : Set V → ℕ → Prop, (∀ D, realTrace M D → ∀ i j, i < n → j < n → hit D i → hit D j → i = j) → (∀ D, realTrace M D → ∀ i j, i < j → j ≤ n → (points D (l i) (r (j-1)) ↔ points D (l 0) (r (n-1)) ∧ edgeInterval hit D i j)) → (∀ D, realTrace M D → (Xside M x y D ↔ points D (l 0) (r (n-1)))) → (∀ D, realTrace M D → (variableOn M a D ↔ ∃ e, e < p ∧ hit D e)) → (∀ D, realTrace M D → (variableOn M b D ↔ edgeInterval hit D q n)) → FastCuts.Trace.Path M x y a b := @Trace.Path.mk
+example : ∀ {V : Type} {G : Graph V} {s u x y a b : V} {M : NodeOf G s} (F : FastCuts.Trace.Path M x y a b) [Fintype V], ((x,y) ∈ G ∨ (y,x) ∈ G) → lowest M x y → M ≠ nodeOf G s s → pivot M x a → pivot M y b → M.val ⊆ farthest G s u → ((∃ U, optimum G s u U ∧ split (terms M) U ∧ xy U x y) ↔ pathAnswer G s u a b F.n F.p F.q F.l F.r) := @Trace.Path.criterion
+example : ∀ {V : Type} {h : ℕ} {r : V → V → Prop}, (∃ l : V → ℕ, (∀ x, l x ≤ h) ∧ ∀ x y, r x y → l y < l x) → (∀ v, ∃ a b, ∀ x, r v x → x = a ∨ x = b) → ∃ f : Fin (2^h) → V → V → Prop, forest r f := @ForestCost.binary_upper
+example : ∀ {V : Type} [Fintype V] {h : ℕ} {r : V → V → Prop} {R : Finset V}, (∀ x, ¬r x x) → (∀ x y, ReflTransGen r x y → ReflTransGen r y x → x = y) → (∀ v, (visible r R v).card ≤ h+1) → ∃ f : Fin (2^h) → V → V → Prop, toward r R f := @ForestCost.Targets.sparse
+example : ∀ {V : Type} [Fintype V] {h : ℕ} {r : V → V → Prop} {R : Finset V}, (∀ x, ¬r x x) → (∀ x y, ReflTransGen r x y → ReflTransGen r y x → x = y) → narrow r (h+1) → independent r R → ∃ f : Fin (2^h) → V → V → Prop, toward r R f := @ForestCost.Targets.antichain
+example : ∀ h, rootInstance h (2^h) := ForestCost.Targets.roots_exact
+end
+end Manuscript

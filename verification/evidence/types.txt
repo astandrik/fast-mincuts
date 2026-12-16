@@ -1,0 +1,1511 @@
+@CutRecord.CactusOrder : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → (V → ℕ) → ↑(FastCuts.Node E s) → Prop
+@CutRecord.Decoded : {V : Type u_1} → {D : Type u_2} → [PartialOrder D] → (V → D) → (V → ℕ) → (V → Prop) → V → Prop
+CutRecord.Ends : (ℕ → Prop) → ℕ → Prop
+@CutRecord.FullBelow : {V : Type u_1} → {D : Type u_2} → [PartialOrder D] → (V → D) → (V → Prop) → D → Prop
+@CutRecord.Hit : {V : Type u_1} → {D : Type u_2} → (V → D) → (V → Prop) → D → Prop
+@CutRecord.InCone : {V : Type u_1} → {D : Type u_2} → [PartialOrder D] → (V → D) → (V → Prop) → D → Prop
+@CutRecord.Peak : {V : Type u_1} → {D : Type u_2} → [PartialOrder D] → (V → D) → (V → Prop) → D → Prop
+@CutRecord.Peak.restrict : ∀ {V : Type u_1} {D : Type u_2} [inst : PartialOrder D] {group : V → D} {F G : V → Prop}
+  {r : D}, CutRecord.Peak group F r → CutRecord.Hit group G r → (∀ (u : V), G u → F u) → CutRecord.Peak group G r
+@CutRecord.Present : {V : Type u_1} → {D : Type u_2} → (V → D) → (V → ℕ) → (V → Prop) → D → ℕ → Prop
+CutRecord.Runs : (ℕ → Prop) → ℕ → ℕ → Prop
+CutRecord.Starts : (ℕ → Prop) → ℕ → Prop
+CutRecord.StartsWithin : (ℕ → Prop) → ℕ → Prop
+@CutRecord.Trace : {V : Type u_1} →
+  {E : FastCuts.Network V} → {s : V} → (V → ℕ) → ↑(FastCuts.Node E s) → Set V → ℕ → Prop
+CutRecord.TwoIntervals : (ℕ → Prop) → Prop
+CutRecord.dyadic_cover : ∀ (h d i : ℕ), d ≤ h → h < 2 * d → (i < h ↔ i < d ∨ h - d ≤ i ∧ i < h)
+@CutRecord.eight_runs : ∀ {V : Type u_1} [Fintype V] {E : FastCuts.Network V} {s : V} {P Q : Set V}
+  {m r : ↑(FastCuts.Node E s)} {pos : V → ℕ},
+  FastCuts.ConnectedAt E s →
+    CutRecord.CactusOrder pos r →
+      P.Nonempty →
+        Q.Nonempty →
+          CutRecord.Peak (FastCuts.name E s) (FastCuts.Report m P Q) r →
+            CutRecord.StartsWithin (CutRecord.Present (FastCuts.name E s) pos (FastCuts.Report m P Q) r) 8
+@CutRecord.endpoint_selector : ∀ {V : Type u_1} {D : Type u_2} {I : Type u_3} [inst : PartialOrder D] {group : V → D}
+  {F : V → Prop} {whereAt : V → ℕ} {r : D} {edge : I → V → Prop},
+  (∀ (u : V), F u ↔ ∃ e, edge e u) →
+    CutRecord.Peak group F r →
+      ∀ (left : Bool) (i : ℕ),
+        (if left = true then CutRecord.Starts else CutRecord.Ends) (CutRecord.Present group whereAt F r) i →
+          ∃ e,
+            CutRecord.Peak group (edge e) r ∧
+              (if left = true then CutRecord.Starts else CutRecord.Ends) (CutRecord.Present group whereAt (edge e) r) i
+@CutRecord.from_intervals : ∀ {A : ℕ → Prop}, CutRecord.TwoIntervals A → CutRecord.StartsWithin A 2
+@CutRecord.in_run : ∀ {i : ℕ} {A : ℕ → Prop},
+  (∃ n, ∀ (j : ℕ), A j → j ≤ n) → (A i ↔ ∃ l h, CutRecord.Runs A l h ∧ l ≤ i ∧ i ≤ h)
+CutRecord.interval_starts : ∀ (l h : ℕ), CutRecord.StartsWithin (fun j => l ≤ j ∧ j ≤ h) 1
+@CutRecord.lookup : ∀ {V : Type u_1} {D : Type u_2} [inst : PartialOrder D] {group : V → D} {F : V → Prop}
+  {whereAt : V → ℕ} {m : D} {u : V} [Fintype D],
+  CutRecord.FullBelow group F m →
+    m ≤ group u →
+      (∀ (v w : V), group v = group w → whereAt v = whereAt w → v = w) →
+        (∃ n, ∀ (v : V), whereAt v ≤ n) → (F u ↔ CutRecord.Decoded group whereAt F u)
+@CutRecord.no_three : ∀ {V : Type u_1} {D : Type u_2} [inst : PartialOrder D] {group : V → D} {F : V → Prop}
+  {m a b c : D},
+  TwoForests.Narrow m →
+    CutRecord.InCone group F m →
+      CutRecord.Peak group F a → CutRecord.Peak group F b → CutRecord.Peak group F c → a = b ∨ a = c ∨ b = c
+CutRecord.overlapping_or : ∀ (h d : ℕ),
+  d ≤ h → h < 2 * d → ∀ (hit : ℕ → Prop), (∃ i < h, hit i) ↔ (∃ i < d, hit i) ∨ ∃ i, h - d ≤ i ∧ i < h ∧ hit i
+@CutRecord.peak_above : ∀ {V : Type u_1} {D : Type u_2} [inst : PartialOrder D] {group : V → D} {F : V → Prop} {a : D}
+  [Fintype D], CutRecord.Hit group F a → ∃ r, CutRecord.Peak group F r ∧ a ≤ r
+@CutRecord.peak_selector : ∀ {V : Type u_1} {D : Type u_2} {I : Type u_3} [inst : PartialOrder D] {group : V → D}
+  {F : V → Prop} {r : D} {edge : I → V → Prop},
+  (∀ (u : V), F u ↔ ∃ e, edge e u) → CutRecord.Peak group F r → ∃ e, CutRecord.Peak group (edge e) r
+@CutRecord.slots : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} {P Q : Set V} {r : ↑(FastCuts.Node E s)}
+  {A : Set V} {pos : V → ℕ},
+  CutRecord.CactusOrder pos r →
+    FastCuts.Mark E s (FastCuts.cluster r) P Q A → CutRecord.StartsWithin (CutRecord.Trace pos r A) 2
+@CutRecord.start_union : ∀ {a b : ℕ → Prop} {m n : ℕ},
+  CutRecord.StartsWithin a m → CutRecord.StartsWithin b n → CutRecord.StartsWithin (fun j => a j ∨ b j) (m + n)
+@CutRecord.trace_union : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} (pos : V → ℕ) (r : ↑(FastCuts.Node E s))
+  (A B : Set V), CutRecord.Trace pos r (A ∪ B) = fun i => CutRecord.Trace pos r A i ∨ CutRecord.Trace pos r B i
+@FastCuts.Anchor : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node E s) → V → V → Prop
+@FastCuts.Anchor.between : ∀ {V : Type u_1} {E : FastCuts.Network V} {s x a : V} {m : ↑(FastCuts.Node E s)},
+  FastCuts.Anchor m x a → FastCuts.name E s x ≤ m → FastCuts.name E s x ≤ FastCuts.name E s a ∧ FastCuts.name E s a ≤ m
+@FastCuts.Barrier : {V : Type u_1} → FastCuts.Network V → Set V → Set V → Set V → Prop
+@FastCuts.Barrier.join : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {L R W U : Set V},
+  FastCuts.Barrier G L R W →
+    s ∉ W ∧ u ∉ W → FastCuts.Optimal G s u U → FastCuts.Oriented U L R → FastCuts.Optimal G s u (U ∪ W)
+@FastCuts.Barrier.meet : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {L R W U : Set V},
+  FastCuts.Barrier G L R W →
+    s ∈ W ∧ u ∈ W → FastCuts.Optimal G s u U → FastCuts.Oriented U L R → FastCuts.Optimal G s u (U ∩ W)
+@FastCuts.Basis.below_upper : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {B C : Set V},
+  FastCuts.MinSide G s u C → (∀ y ∈ B, y ∉ C) → C ⊆ FastCuts.Basis.upper G s u B
+@FastCuts.Basis.build : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Set V
+@FastCuts.Basis.build_insert : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x : V} {A : Set V},
+  FastCuts.Basis.build G s u (insert x A) = FastCuts.Basis.build G s u A ∪ FastCuts.Basis.row G s u x
+@FastCuts.Basis.build_min : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A : Set V} [Fintype V],
+  u ≠ s → (∀ x ∈ A, FastCuts.Far G s u x) → FastCuts.MinSide G s u (FastCuts.Basis.build G s u A)
+@FastCuts.Basis.feasible_iff : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A B : Set V} [Fintype V],
+  u ≠ s →
+    ((∃ C, FastCuts.MinSide G s u C ∧ FastCuts.Oriented C A B) ↔
+      (∀ x ∈ A, FastCuts.Far G s u x) ∧ ∀ y ∈ B, y ∉ FastCuts.Basis.build G s u A)
+@FastCuts.Basis.includes : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A : Set V},
+  A ⊆ FastCuts.Basis.build G s u A
+@FastCuts.Basis.least : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A C : Set V},
+  FastCuts.MinSide G s u C → A ⊆ C → FastCuts.Basis.build G s u A ⊆ C
+@FastCuts.Basis.row : {V : Type u_1} → FastCuts.Network V → V → V → V → Set V
+@FastCuts.Basis.row_min : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x : V} [Fintype V],
+  FastCuts.Far G s u x → FastCuts.MinSide G s u (FastCuts.Basis.row G s u x)
+@FastCuts.Basis.trace_feasible : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A B : Set V} [inst : Fintype V]
+  {m : ↑(FastCuts.Node G s)},
+  m ≠ ⊤ →
+    u ∈ FastCuts.cluster m →
+      u ∈ A →
+        ((∃ C, FastCuts.cost G C = FastCuts.cost G ↑m ∧ s ∉ C ∧ FastCuts.Oriented C A B) ↔
+          (∀ x ∈ A, FastCuts.Far G s u x) ∧ ∀ y ∈ B, y ∉ FastCuts.Basis.build G s u A)
+@FastCuts.Basis.upper : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Set V
+@FastCuts.Basis.upper_optimal : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {A B C : Set V} [Fintype V],
+  FastCuts.MinSide G s u C →
+    FastCuts.Oriented C A B →
+      FastCuts.MinSide G s u (FastCuts.Basis.upper G s u B) ∧ FastCuts.Oriented (FastCuts.Basis.upper G s u B) A B
+@FastCuts.ConnectedAt : {V : Type u_1} → FastCuts.Network V → V → Prop
+@FastCuts.EqualValues : {V : Type u_1} → FastCuts.Network V → V → Set V → Prop
+@FastCuts.Far : {V : Type u_1} → FastCuts.Network V → V → V → V → Prop
+@FastCuts.Hit : {V : Type u_1} → FastCuts.Network V → V → Set V → Set V → V → Prop
+@FastCuts.Largest : {V : Type u_1} → FastCuts.Network V → V → Set V → Set V → V → Set V → Prop
+@FastCuts.Largest.absorb : ∀ {V : Type u_1} {E : FastCuts.Network V} {s a b : V} {A B P Q T : Set V},
+  FastCuts.EqualValues E s T →
+    a ∈ T → b ∈ T → FastCuts.Largest E s P Q a A → FastCuts.Largest E s P Q b B → a ∈ B → B ⊆ A
+@FastCuts.Mark : {V : Type u_1} → FastCuts.Network V → V → Set V → Set V → Set V → Set V → Prop
+@FastCuts.Mark.sound : ∀ {V : Type u_1} {E : FastCuts.Network V} {s b : V} {A P Q T : Set V},
+  FastCuts.EqualValues E s T → FastCuts.Mark E s T P Q A → b ∈ T → b ∈ A → FastCuts.Hit E s P Q b
+@FastCuts.MinSide : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Prop
+@FastCuts.Near : {V : Type u_1} → FastCuts.Network V → V → V → V → Prop
+FastCuts.Network : Type u_1 → Type u_1
+@FastCuts.Node : {V : Type u_1} → FastCuts.Network V → V → Set (Set V)
+@FastCuts.Optimal : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Prop
+@FastCuts.Oriented : {V : Type u_1} → Set V → Set V → Set V → Prop
+@FastCuts.Oriented.union : ∀ {V : Type u_1} {A B P Q : Set V},
+  FastCuts.Oriented A P Q → FastCuts.Oriented B P Q → FastCuts.Oriented (A ∪ B) P Q
+@FastCuts.Region : {V : Type u_1} → FastCuts.Network V → V → V → Set V → V → V → V → V → Prop
+@FastCuts.Report : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node E s) → Set V → Set V → V → Prop
+@FastCuts.Residual.Closed : {V : Type u_1} → (V → V → Prop) → Set V → Set V → Set V → Prop
+@FastCuts.Residual.Reach : {V : Type u_1} → (V → V → Prop) → Set V → Set V
+@FastCuts.Residual.least : ∀ {V : Type u_1} {r : V → V → Prop} {A B U : Set V},
+  FastCuts.Residual.Closed r A B U →
+    FastCuts.Residual.Closed r A B (FastCuts.Residual.Reach r A) ∧ FastCuts.Residual.Reach r A ⊆ U
+@FastCuts.Residual.with_vertex : ∀ {V : Type u_1} {r : V → V → Prop} {A B U : Set V} {v : V},
+  FastCuts.Residual.Closed r A B U →
+    v ∈ U →
+      FastCuts.Residual.Closed r A B (FastCuts.Residual.Reach r A ∪ FastCuts.Residual.Reach r {v}) ∧
+        v ∈ FastCuts.Residual.Reach r A ∪ FastCuts.Residual.Reach r {v} ∧
+          FastCuts.Residual.Reach r A ∪ FastCuts.Residual.Reach r {v} ⊆ U
+@FastCuts.Sep : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Set V → Prop
+@FastCuts.Trace.Ask : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → (Set V → Prop) → Set V → Set V → Prop
+@FastCuts.Trace.Band : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → Set V → Prop
+@FastCuts.Trace.CanIn : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → Set V → Prop
+@FastCuts.Trace.CanOut : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → Set V → Prop
+@FastCuts.Trace.Common : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → V → Set V → Prop
+@FastCuts.Trace.Earlier : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → Prop
+@FastCuts.Trace.Faces : {V : Type u_1} → Set V → Set V → Set V → Prop
+@FastCuts.Trace.Fiber : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Set V → Prop
+@FastCuts.Trace.Formula : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → V → V → Prop
+@FastCuts.Trace.Gap : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → V → Set V → Prop
+@FastCuts.Trace.Interval : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → (Set V → Prop) → Prop
+@FastCuts.Trace.Left : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → Set V → Prop
+@FastCuts.Trace.Match : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Option V → Set V → Prop
+@FastCuts.Trace.Path : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → V → Type u_1
+@FastCuts.Trace.Path.AtEdge : {V : Type u_1} →
+  {G : FastCuts.Network V} →
+    {s x y a b : V} → {m : ↑(FastCuts.Node G s)} → FastCuts.Trace.Path m x y a b → Set V → ℕ → Prop
+@FastCuts.Trace.Path.agree : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {A B : Set V} (F : FastCuts.Trace.Path m x y a b) {i j : ℕ} [inst : Fintype V] {P : Set V → Prop},
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      j ≤ F.n →
+        FastCuts.Trace.Interval m x y P →
+          (∀ (D : Set V) (e : ℕ), F.AtEdge D e → (P D ↔ i ≤ e ∧ e < j)) →
+            (FastCuts.Trace.Ask m u P A B ↔ F.test u i j A B)
+@FastCuts.Trace.Path.criterion : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  (F : FastCuts.Trace.Path m x y a b) [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b → m ≤ FastCuts.name G s u → (FastCuts.Trace.SplitQuery m u x y ↔ F.formula u)
+@FastCuts.Trace.Path.formula : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s x y a b : V} → {m : ↑(FastCuts.Node G s)} → FastCuts.Trace.Path m x y a b → V → Prop
+@FastCuts.Trace.Path.labels : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {D : Set V} (F : FastCuts.Trace.Path m x y a b) {e : ℕ} [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            F.AtEdge D e → (FastCuts.Trace.CanOut m a D ↔ e < F.p) ∧ (FastCuts.Trace.CanIn m b D ↔ F.q ≤ e)
+@FastCuts.Trace.Path.locate : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {D : Set V} (F : FastCuts.Trace.Path m x y a b), FastCuts.Trace.Band m x y D → ∃ e, F.AtEdge D e
+@FastCuts.Trace.Path.test : {V : Type u_1} →
+  {G : FastCuts.Network V} →
+    {s x y a b : V} → {m : ↑(FastCuts.Node G s)} → FastCuts.Trace.Path m x y a b → V → ℕ → ℕ → Set V → Set V → Prop
+@FastCuts.Trace.Path.test_iff : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {A B : Set V} (F : FastCuts.Trace.Path m x y a b) {i j : ℕ} [inst : Fintype V],
+  m ≠ ⊤ →
+    j ≤ F.n →
+      (F.test u i j A B ↔
+        ∃ U,
+          FastCuts.Optimal G s u U ∧
+            (∃ e, F.AtEdge (FastCuts.Trace.tr m U) e ∧ i ≤ e ∧ e < j) ∧ FastCuts.Oriented U A B)
+@FastCuts.Trace.Query : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → V → V → Prop
+@FastCuts.Trace.Real : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Prop
+@FastCuts.Trace.Right : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → Set V → Prop
+@FastCuts.Trace.SplitQuery : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → Prop
+@FastCuts.Trace.Splits : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Prop
+@FastCuts.Trace.Terminal : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Prop
+@FastCuts.Trace.Want : {V : Type u_1} → Option V → Set V → Prop
+@FastCuts.Trace.WholeTest : {V : Type u_1} →
+  {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → V → V → V → Prop
+@FastCuts.Trace.aligned : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name G s u →
+              (FastCuts.Trace.SplitQuery m u x y ↔ FastCuts.Trace.Ask m u (FastCuts.Trace.Band m x y) {a} {b})
+@FastCuts.Trace.all_int : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Interval m x y (FastCuts.Trace.Band m x y)
+@FastCuts.Trace.ask_iff : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y : V} {m : ↑(FastCuts.Node G s)}
+  {A B : Set V} {P : Set V → Prop} [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      FastCuts.Trace.Interval m x y P →
+        (FastCuts.Trace.Ask m u P A B ↔
+          ∃ U, FastCuts.Optimal G s u U ∧ P (FastCuts.Trace.tr m U) ∧ FastCuts.Oriented U A B)
+@FastCuts.Trace.band_anchor : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {W : Set V} [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a → FastCuts.Anchor m y b → FastCuts.Trace.Terminal m W → x ∈ W → y ∉ W → a ∈ W ∧ b ∉ W
+@FastCuts.Trace.band_between : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y : V} {m : ↑(FastCuts.Node G s)}
+  {D L H : Set V} [inst : Fintype V],
+  m ≠ ⊤ →
+    FastCuts.Trace.Band m x y L →
+      FastCuts.Trace.Band m x y H → FastCuts.Trace.Real m D → L ⊆ D → D ⊆ H → FastCuts.Trace.Band m x y D
+@FastCuts.Trace.band_chain : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y : V} {m : ↑(FastCuts.Node G s)}
+  {L H : Set V} [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G → m ≠ ⊤ → FastCuts.Trace.Band m x y L → FastCuts.Trace.Band m x y H → L ⊆ H ∨ H ⊆ L
+@FastCuts.Trace.both_cases : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name G s u →
+              ((∃ U, FastCuts.MinSide G s u U ∧ FastCuts.crosses U x y) ↔ FastCuts.Trace.Query m u x y a b)
+@FastCuts.Trace.chain_oriented : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {U L H : Set V},
+  L ⊆ FastCuts.Trace.tr m U → FastCuts.Trace.tr m U ⊆ H → FastCuts.Oriented U L (FastCuts.cluster m \ H)
+@FastCuts.Trace.common_int : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Interval m x y (FastCuts.Trace.Common m x y a b)
+@FastCuts.Trace.delete_cone : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} [inst : Fintype V] {r t : ℕ}
+  {M : ↑(FastCuts.Node ((x, y) :: G) s)},
+  FastCuts.Value ((x, y) :: G) s u r →
+    FastCuts.Value G s u t →
+      TwoForests.Lowest (FastCuts.name ((x, y) :: G) s x) (FastCuts.name ((x, y) :: G) s y) M →
+        M ≠ ⊤ →
+          FastCuts.Anchor M x a →
+            FastCuts.Anchor M y b → M ≤ FastCuts.name ((x, y) :: G) s u → (t < r ↔ FastCuts.Trace.Query M u x y a b)
+@FastCuts.Trace.extremes : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y : V} {m : ↑(FastCuts.Node G s)}
+  {P : Set V → Prop} [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ → FastCuts.Trace.Interval m x y P → (∃ D, P D) → P (FastCuts.Trace.lo m P) ∧ P (FastCuts.Trace.hi m P)
+@FastCuts.Trace.gap_int : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Interval m x y (FastCuts.Trace.Gap m x y a b)
+@FastCuts.Trace.gap_lifts : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  {U : Set V} [inst : Fintype V],
+  m ≠ ⊤ →
+    a ∈ ↑m →
+      b ∈ ↑m →
+        FastCuts.Optimal G s u U →
+          FastCuts.Trace.Band m x y (FastCuts.Trace.tr m U) →
+            (¬FastCuts.Trace.CanOut m a (FastCuts.Trace.tr m U) → a ∈ U) ∧
+              (¬FastCuts.Trace.CanIn m b (FastCuts.Trace.tr m U) → b ∉ U)
+@FastCuts.Trace.gap_suffices : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      a ∈ ↑m →
+        b ∈ ↑m →
+          FastCuts.Trace.Ask m u (FastCuts.Trace.Gap m x y a b) ∅ ∅ →
+            FastCuts.Trace.Ask m u (FastCuts.Trace.Band m x y) {a} {b}
+@FastCuts.Trace.hi : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → (Set V → Prop) → Set V
+@FastCuts.Trace.hi_mono : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {P Q : Set V → Prop}, (∀ (D : Set V), P D → Q D) → FastCuts.Trace.hi m P ⊆ FastCuts.Trace.hi m Q
+@FastCuts.Trace.hi_sub : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {P : Set V → Prop}, FastCuts.Trace.hi m P ⊆ FastCuts.cluster m
+@FastCuts.Trace.in_common : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name G s u →
+              FastCuts.Trace.Ask m u (FastCuts.Trace.Common m x y a b) ∅ ∅ →
+                (FastCuts.Trace.Ask m u (FastCuts.Trace.Band m x y) {a} {b} ↔
+                  FastCuts.Trace.Ask m u (FastCuts.Trace.Left m x y a) {a} ∅ ∧
+                    FastCuts.Trace.Ask m u (FastCuts.Trace.Right m x y b) ∅ {b})
+@FastCuts.Trace.in_up : ∀ {V : Type u_1} {G : FastCuts.Network V} {s b : V} {m : ↑(FastCuts.Node G s)} {D L : Set V}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.CanIn m b L → FastCuts.Trace.Real m D → L ⊆ D → FastCuts.Trace.CanIn m b D
+@FastCuts.Trace.least_side : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {D : Set V}
+  [inst : Fintype V],
+  m ≠ ⊤ →
+    D.Nonempty →
+      ∀ {i : Option V},
+        (∃ U, FastCuts.Trace.Match m D i U) →
+          ∃ W, FastCuts.Trace.Match m D i W ∧ ∀ (U : Set V), FastCuts.Trace.Match m D i U → W ⊆ U
+@FastCuts.Trace.left_int : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Interval m x y (FastCuts.Trace.Left m x y a)
+@FastCuts.Trace.left_outer : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y a : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      (∃ D, FastCuts.Trace.Left m x y a D) →
+        FastCuts.Trace.lo m (FastCuts.Trace.Left m x y a) = FastCuts.Trace.lo m (FastCuts.Trace.Band m x y)
+@FastCuts.Trace.lo : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → (Set V → Prop) → Set V
+@FastCuts.Trace.lo_mono : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {P Q : Set V → Prop}, (∀ (D : Set V), P D → Q D) → FastCuts.Trace.lo m Q ⊆ FastCuts.Trace.lo m P
+@FastCuts.Trace.lo_sub : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {P : Set V → Prop}, FastCuts.Trace.lo m P ⊆ FastCuts.cluster m
+@FastCuts.Trace.meet_fiber : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {A B D : Set V} [inst : Fintype V],
+  m ≠ ⊤ →
+    D.Nonempty →
+      FastCuts.Trace.Fiber m D A →
+        FastCuts.Trace.Fiber m D B → FastCuts.Trace.Fiber m D (A ∩ B) ∧ FastCuts.Trace.Fiber m D (A ∪ B)
+@FastCuts.Trace.narrow_hi : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {D : Set V}
+  {P : Set V → Prop}, P D → D ⊆ FastCuts.cluster m → D ⊆ FastCuts.Trace.hi m P
+@FastCuts.Trace.narrow_lo : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {D : Set V}
+  {P : Set V → Prop}, P D → FastCuts.Trace.lo m P ⊆ D
+@FastCuts.Trace.no_common : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      a ∈ ↑m →
+        b ∈ ↑m →
+          ¬FastCuts.Trace.Ask m u (FastCuts.Trace.Common m x y a b) ∅ ∅ →
+            (FastCuts.Trace.Ask m u (FastCuts.Trace.Band m x y) {a} {b} ↔
+              FastCuts.Trace.Ask m u (FastCuts.Trace.Gap m x y a b) ∅ ∅ ∨
+                FastCuts.Trace.Ask m u (FastCuts.Trace.Left m x y a) {a} ∅ ∨
+                  FastCuts.Trace.Ask m u (FastCuts.Trace.Right m x y b) ∅ {b})
+@FastCuts.Trace.oriented_chain : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {U L H : Set V},
+  L ⊆ FastCuts.cluster m →
+    FastCuts.Oriented U L (FastCuts.cluster m \ H) → L ⊆ FastCuts.Trace.tr m U ∧ FastCuts.Trace.tr m U ⊆ H
+@FastCuts.Trace.out_down : ∀ {V : Type u_1} {G : FastCuts.Network V} {s a : V} {m : ↑(FastCuts.Node G s)} {D H : Set V}
+  [inst : Fintype V],
+  m ≠ ⊤ → FastCuts.Trace.CanOut m a H → FastCuts.Trace.Real m D → D ⊆ H → FastCuts.Trace.CanOut m a D
+@FastCuts.Trace.parts : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {D : Set V},
+  FastCuts.Trace.Real m D → D ⊆ FastCuts.cluster m ∧ D.Nonempty ∧ (FastCuts.cluster m \ D).Nonempty
+@FastCuts.Trace.real_of_band : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y : V} {m : ↑(FastCuts.Node G s)}
+  {D : Set V}, FastCuts.Trace.Band m x y D → FastCuts.Trace.Real m D
+@FastCuts.Trace.restrict_cut : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {m : ↑(FastCuts.Node G s)}
+  {U : Set V} [inst : Fintype V],
+  m ≠ ⊤ →
+    FastCuts.Optimal G s u U →
+      FastCuts.Trace.Splits m U →
+        ∃ W, FastCuts.Trace.Terminal m W ∧ FastCuts.Trace.tr m W = FastCuts.Trace.tr m U ∧ ∀ v ∈ ↑m, v ∈ W ↔ v ∈ U
+@FastCuts.Trace.restrict_free : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {m : ↑(FastCuts.Node G s)}
+  {U : Set V} [inst : Fintype V],
+  m ≠ ⊤ → FastCuts.MinSide G s u U → FastCuts.Trace.Splits m U → FastCuts.Trace.Terminal m (U ∩ ↑m)
+@FastCuts.Trace.right_int : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Interval m x y (FastCuts.Trace.Right m x y b)
+@FastCuts.Trace.right_outer : ∀ {V : Type u_1} {G : FastCuts.Network V} {s x y b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    m ≠ ⊤ →
+      (∃ D, FastCuts.Trace.Right m x y b D) →
+        FastCuts.Trace.hi m (FastCuts.Trace.Right m x y b) = FastCuts.Trace.hi m (FastCuts.Trace.Band m x y)
+@FastCuts.Trace.samples : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {D : Set V}
+  [inst : Fintype V],
+  m ≠ ⊤ →
+    D.Nonempty →
+      ∃ f,
+        f.card ≤ Fintype.card V + 1 ∧
+          (∀ W ∈ f, FastCuts.Trace.Fiber m D W) ∧
+            ∀ (i : Option V) (B : Set V),
+              (∃ W, FastCuts.Trace.Fiber m D W ∧ FastCuts.Trace.Want i W ∧ ∀ z ∈ B, z ∉ W) ↔
+                ∃ W ∈ f, FastCuts.Trace.Want i W ∧ ∀ z ∈ B, z ∉ W
+@FastCuts.Trace.span_split : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {U L H : Set V},
+  FastCuts.Trace.Real m L →
+    FastCuts.Trace.Real m H → FastCuts.Oriented U L (FastCuts.cluster m \ H) → FastCuts.Trace.Splits m U
+@FastCuts.Trace.split_flip : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {U : Set V},
+  FastCuts.Trace.Splits m U → FastCuts.Trace.Splits m Uᶜ
+@FastCuts.Trace.split_formula : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name G s u → (FastCuts.Trace.SplitQuery m u x y ↔ FastCuts.Trace.Formula m u x y a b)
+@FastCuts.Trace.split_lower : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {U : Set V}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Splits m U → FastCuts.cost G ↑m ≤ FastCuts.cost G U
+@FastCuts.Trace.split_transport : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)}
+  {U W : Set V}, FastCuts.Trace.tr m W = FastCuts.Trace.tr m U → FastCuts.Trace.Splits m U → FastCuts.Trace.Splits m W
+@FastCuts.Trace.sub : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {U : Set V},
+  FastCuts.Trace.tr m U ⊆ FastCuts.cluster m
+@FastCuts.Trace.terminal_opt : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {W : Set V}
+  [inst : Fintype V], m ≠ ⊤ → FastCuts.Trace.Terminal m W → ∃ z ∈ FastCuts.cluster m, FastCuts.Optimal G s z W
+@FastCuts.Trace.tr : {V : Type u_1} → {G : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node G s) → Set V → Set V
+@FastCuts.Trace.uncross : ∀ {V : Type u_1} {G : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node G s)} {A B : Set V}
+  [inst : Fintype V],
+  m ≠ ⊤ →
+    FastCuts.Trace.Terminal m A →
+      FastCuts.Trace.Terminal m B →
+        FastCuts.Trace.tr m A ⊆ FastCuts.Trace.tr m B →
+          (FastCuts.Trace.Terminal m (A ∩ B) ∧ FastCuts.Trace.tr m (A ∩ B) = FastCuts.Trace.tr m A) ∧
+            FastCuts.Trace.Terminal m (A ∪ B) ∧ FastCuts.Trace.tr m (A ∪ B) = FastCuts.Trace.tr m B
+@FastCuts.Trace.value_bound : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {m : ↑(FastCuts.Node G s)} {U : Set V}
+  [inst : Fintype V], m ≠ ⊤ → m ≤ FastCuts.name G s u → FastCuts.crosses U s u → FastCuts.cost G ↑m ≤ FastCuts.cost G U
+@FastCuts.Trace.whole_test : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {m : ↑(FastCuts.Node G s)}
+  [inst : Fintype V],
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    TwoForests.Lowest (FastCuts.name G s x) (FastCuts.name G s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name G s u → (FastCuts.Unsplit m u x y ↔ FastCuts.Trace.WholeTest m u a b)
+@FastCuts.Unsplit : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node E s) → V → V → V → Prop
+@FastCuts.Value : {V : Type u_1} → FastCuts.Network V → V → V → ℕ → Prop
+@FastCuts.Whole : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node E s) → Set V → Prop
+@FastCuts.Whole.convert : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x y a b : V}
+  {m : ↑(FastCuts.Node E s)} {A : Set V},
+  TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+    m ≠ ⊤ →
+      FastCuts.Anchor m x a →
+        FastCuts.Anchor m y b → FastCuts.Whole m A → a ∈ A → b ∉ A → ∃ C, FastCuts.Whole m C ∧ x ∈ C ∧ y ∉ C
+@FastCuts.Whole.merge : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s u : V}
+  {m : ↑(FastCuts.Node E s)} {C D : Set V},
+  m ≠ ⊤ →
+    m ≤ FastCuts.name E s u →
+      FastCuts.Whole m D →
+        FastCuts.Optimal E s u C → FastCuts.cluster m ⊆ C → FastCuts.Optimal E s u (C ∪ D) ∧ FastCuts.Whole m (C ∩ D)
+@FastCuts.Whole.no_reverse : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x y a b : V}
+  {m : ↑(FastCuts.Node E s)} {A B : Set V},
+  (x, y) ∈ E ∨ (y, x) ∈ E →
+    TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b → FastCuts.Whole m A → a ∈ A → b ∉ A → FastCuts.Whole m B → a ∉ B → b ∈ B → False
+@FastCuts.Whole.optimal_for : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x : V}
+  {m : ↑(FastCuts.Node E s)} {C : Set V}, FastCuts.Whole m C → m ≠ ⊤ → x ∈ FastCuts.cluster m → FastCuts.MinSide E s x C
+@FastCuts.Whole.support : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s : V}
+  {m : ↑(FastCuts.Node E s)} {C : Set V}, FastCuts.Whole m C → m ≠ ⊤ → C ⊆ ↑m
+@FastCuts.Witness : {V : Type u_1} → FastCuts.Network V → V → V → Set V → Set V → Prop
+@FastCuts.anchor_translation : ∀ {V : Type u_1} [Fintype V] {E : FastCuts.Network V} {s x y u a b : V}
+  {m : ↑(FastCuts.Node E s)},
+  (x, y) ∈ E ∨ (y, x) ∈ E →
+    TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+      m ≤ FastCuts.name E s u →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            ∀ (A : Set V) (inside : Prop),
+              (∃ C, FastCuts.Optimal E s u C ∧ x ∈ C ∧ y ∉ C ∧ FastCuts.cluster m ∩ C = A ∧ (u ∈ C ↔ inside)) ↔
+                ∃ C, FastCuts.Optimal E s u C ∧ a ∈ C ∧ b ∉ C ∧ FastCuts.cluster m ∩ C = A ∧ (u ∈ C ↔ inside)
+@FastCuts.as_region : ∀ {V : Type u_1} [Fintype V] {E : FastCuts.Network V} {s x y u a b : V}
+  {m : ↑(FastCuts.Node E s)},
+  TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+    m ≤ FastCuts.name E s u →
+      FastCuts.Anchor m x a → FastCuts.Anchor m y b → FastCuts.Region E s u (FastCuts.cluster m) x y a b
+@FastCuts.belongs : ∀ {V : Type u_1} (E : FastCuts.Network V) (s v : V), v ∈ FastCuts.envelope E s v
+@FastCuts.below_envelope : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u : V} {C : Set V},
+  FastCuts.MinSide E s u C → C ⊆ FastCuts.envelope E s u
+@FastCuts.cluster : {V : Type u_1} → {E : FastCuts.Network V} → {s : V} → ↑(FastCuts.Node E s) → Set V
+@FastCuts.cluster_min : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x : V}
+  {m : ↑(FastCuts.Node E s)}, m ≠ ⊤ → x ∈ FastCuts.cluster m → FastCuts.MinSide E s x ↑m
+@FastCuts.convert_side : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {C T : Set V},
+  FastCuts.Optimal G s u C →
+    a ∈ C →
+      b ∉ C →
+        FastCuts.Region G s u T x y a b →
+          FastCuts.Region G s u T y x b a →
+            ∃ W, FastCuts.Optimal G s u W ∧ x ∈ W ∧ y ∉ W ∧ T ∩ W = T ∩ C ∧ (u ∈ W ↔ u ∈ C)
+@FastCuts.cost : {V : Type u_1} → FastCuts.Network V → Set V → ℕ
+@FastCuts.cost_compl : ∀ {V : Type u_1} (G : FastCuts.Network V) (A : Set V), FastCuts.cost G Aᶜ = FastCuts.cost G A
+@FastCuts.count_three : ∀ {V : Type u_1} (E : FastCuts.Network V) (A B C : Set V),
+  FastCuts.cost E (A \ (B ∪ C)) + FastCuts.cost E (B \ (A ∪ C)) + FastCuts.cost E (C \ (A ∪ B)) +
+      FastCuts.cost E (A ∩ B ∩ C) ≤
+    FastCuts.cost E A + FastCuts.cost E B + FastCuts.cost E C
+@FastCuts.covered_hit : ∀ {V : Type u_1} {E : FastCuts.Network V} {s a b : V} {A P Q T : Set V},
+  FastCuts.EqualValues E s T → a ∈ T → b ∈ T → FastCuts.Largest E s P Q a A → b ∈ A → FastCuts.Hit E s P Q b
+@FastCuts.crosses : {V : Type u_1} → Set V → V → V → Prop
+@FastCuts.cut_forests : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V],
+  FastCuts.ConnectedAt E s →
+    ∃ f,
+      (∀ (b : Bool), TwoForests.Parents (f b)) ∧
+        ∀ (v u : V),
+          v ∈ FastCuts.envelope E s u ↔ ∃ b, Relation.ReflTransGen (f b) (FastCuts.name E s v) (FastCuts.name E s u)
+@FastCuts.envelope : {V : Type u_1} → FastCuts.Network V → V → V → Set V
+@FastCuts.envelope_iff : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u v : V} [Fintype V],
+  FastCuts.envelope E s v ⊆ FastCuts.envelope E s u ↔ v ∈ FastCuts.envelope E s u
+@FastCuts.envelope_min : ∀ {V : Type u_1} {s u : V} [Fintype V] (E : FastCuts.Network V),
+  u ≠ s → FastCuts.MinSide E s u (FastCuts.envelope E s u)
+@FastCuts.excludes : ∀ {V : Type u_1} {s u : V} (E : FastCuts.Network V), u ≠ s → s ∉ FastCuts.envelope E s u
+@FastCuts.fixed_orientation : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u x y : V} {A : Set V},
+  (∀ (D : Set V), FastCuts.MinSide E s u D → FastCuts.crosses D x y) →
+    FastCuts.MinSide E s u A → y ∉ A → FastCuts.Near E s u x ∧ ¬FastCuts.Far E s u y
+@FastCuts.forced : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u x y a b : V} {C T : Set V},
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    FastCuts.Optimal G s u C →
+      x ∈ C → y ∉ C → FastCuts.Region G s u T x y a b → FastCuts.Region G s u T y x b a → a ∈ C ∧ b ∉ C
+@FastCuts.four_sides : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} {P Q T : Set V} [Fintype V],
+  FastCuts.ConnectedAt E s →
+    P.Nonempty →
+      Q.Nonempty →
+        FastCuts.EqualValues E s T →
+          ∃ A B C D,
+            FastCuts.Mark E s T P Q A ∧
+              FastCuts.Mark E s T P Q B ∧
+                FastCuts.Mark E s T Q P C ∧
+                  FastCuts.Mark E s T Q P D ∧ ∀ u ∈ T, FastCuts.Sep E s u P Q ↔ u ∈ A ∪ B ∪ (C ∪ D)
+@FastCuts.in_cluster : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} (m : ↑(FastCuts.Node E s)),
+  (FastCuts.cluster m).Nonempty
+@FastCuts.in_down : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} (m : ↑(FastCuts.Node E s)),
+  FastCuts.cluster m ⊆ ↑m
+@FastCuts.inequalities : ∀ {V : Type u_1} (E : FastCuts.Network V) (A B : Set V),
+  FastCuts.cost E (A ∩ B) + FastCuts.cost E (A ∪ B) ≤ FastCuts.cost E A + FastCuts.cost E B ∧
+    FastCuts.cost E (A \ B) + FastCuts.cost E (B \ A) ≤ FastCuts.cost E A + FastCuts.cost E B
+@FastCuts.insertion : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u x y : V} {k l : ℕ},
+  FastCuts.Value E s u k →
+    FastCuts.Value ((x, y) :: E) s u l → (k < l ↔ ∀ (A : Set V), FastCuts.MinSide E s u A → FastCuts.crosses A x y)
+@FastCuts.insertion_rule : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u x y : V} {k l : ℕ},
+  FastCuts.Value E s u k →
+    FastCuts.Value ((x, y) :: E) s u l →
+      (k < l ↔ FastCuts.Near E s u x ∧ ¬FastCuts.Far E s u y ∨ FastCuts.Near E s u y ∧ ¬FastCuts.Far E s u x)
+@FastCuts.largest_exists : ∀ {V : Type u_1} {E : FastCuts.Network V} {s a : V} {P Q : Set V} [Fintype V],
+  FastCuts.Hit E s P Q a → ∃ A, FastCuts.Largest E s P Q a A
+@FastCuts.lift_whole : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x y u a b : V}
+  {m : ↑(FastCuts.Node E s)},
+  (x, y) ∈ E ∨ (y, x) ∈ E →
+    TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name E s u →
+              FastCuts.Unsplit m u x y →
+                ∃ C D,
+                  FastCuts.Optimal E s u C ∧
+                    FastCuts.cluster m ⊆ C ∧
+                      FastCuts.Whole m D ∧ (a ∈ C ↔ a ∈ D) ∧ (b ∈ C ↔ b ∈ D) ∧ FastCuts.crosses C a b
+@FastCuts.member_down : ∀ {V : Type u_1} [Fintype V] {E : FastCuts.Network V} {s x : V} {m : ↑(FastCuts.Node E s)},
+  x ∈ ↑m ↔ FastCuts.name E s x ≤ m
+@FastCuts.min_diff : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u v : V} {A B : Set V},
+  FastCuts.MinSide E s u A → FastCuts.MinSide E s v B → u ∉ B → v ∉ A → FastCuts.MinSide E s u (A \ B)
+@FastCuts.min_exists : ∀ {V : Type u_1} {s u : V} (E : FastCuts.Network V), u ≠ s → ∃ C, FastCuts.MinSide E s u C
+@FastCuts.min_from_optimal : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {U : Set V},
+  FastCuts.Optimal G s u U → s ∉ U → FastCuts.MinSide G s u U
+@FastCuts.min_inter_union : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u v : V} {A B : Set V},
+  FastCuts.MinSide E s u A →
+    FastCuts.MinSide E s v B → u ∈ B → FastCuts.MinSide E s u (A ∩ B) ∧ FastCuts.MinSide E s v (A ∪ B)
+@FastCuts.name : {V : Type u_1} → (E : FastCuts.Network V) → (s : V) → V → ↑(FastCuts.Node E s)
+@FastCuts.name_iff : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u v : V} [Fintype V],
+  FastCuts.name E s v ≤ FastCuts.name E s u ↔ v ∈ FastCuts.envelope E s u
+@FastCuts.narrow : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V],
+  FastCuts.ConnectedAt E s → TwoForests.LocalTwo ↑(FastCuts.Node E s)
+@FastCuts.node_value : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V] (r : ↑(FastCuts.Node E s)),
+  FastCuts.EqualValues E s {v | FastCuts.name E s v = r}
+@FastCuts.optimal_flip : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {U : Set V},
+  FastCuts.Optimal G s u U → FastCuts.Optimal G s u Uᶜ
+@FastCuts.optimal_min : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {U : Set V},
+  FastCuts.MinSide G s u U → FastCuts.Optimal G s u U
+@FastCuts.overlap : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u X Y : V} {L R L' R' W : Set V},
+  L ⊆ L' →
+    R ⊆ R' →
+      FastCuts.Barrier G L R W →
+        FastCuts.Oriented W L' R' →
+          X ∈ W →
+            Y ∉ W →
+              (∀ (Z : Set V), FastCuts.crosses Z s u → FastCuts.cost G W ≤ FastCuts.cost G Z) →
+                FastCuts.Witness G s u L' R' →
+                  (FastCuts.Sep G s u (insert X L) (insert Y R) ↔
+                    FastCuts.Sep G s u (insert X L) R' ∧ FastCuts.Sep G s u L' (insert Y R))
+@FastCuts.peak_cover : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V] {P Q : Set V}
+  {m r : ↑(FastCuts.Node E s)},
+  FastCuts.ConnectedAt E s →
+    P.Nonempty →
+      Q.Nonempty →
+        CutRecord.Peak (FastCuts.name E s) (FastCuts.Report m P Q) r →
+          have T := {v | FastCuts.name E s v = r};
+          ∃ A B C D,
+            FastCuts.Mark E s T P Q A ∧
+              FastCuts.Mark E s T P Q B ∧
+                FastCuts.Mark E s T Q P C ∧
+                  FastCuts.Mark E s T Q P D ∧ ∀ u ∈ T, FastCuts.Report m P Q u ↔ u ∈ A ∪ B ∪ (C ∪ D)
+@FastCuts.propagate : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u v : V} {B P Q : Set V},
+  FastCuts.Sep E s u P Q → FastCuts.MinSide E s v B → u ∉ B → P ⊆ B → Q ⊆ B → FastCuts.Sep E s v P Q
+@FastCuts.removal : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u x y : V} {k l : ℕ},
+  FastCuts.Value ((x, y) :: E) s u k →
+    FastCuts.Value E s u l → (l < k ↔ ∃ A, FastCuts.MinSide ((x, y) :: E) s u A ∧ FastCuts.crosses A x y)
+@FastCuts.report_decode : ∀ {V : Type u_1} {E : FastCuts.Network V} {s u : V} [Fintype V] {P Q : Set V}
+  {m : ↑(FastCuts.Node E s)},
+  (∀ x ∈ P, FastCuts.name E s x ≤ m) →
+    (∀ y ∈ Q, FastCuts.name E s y ≤ m) →
+      m ≤ FastCuts.name E s u →
+        ∀ (pos : V → ℕ),
+          (∀ (x y : V), FastCuts.name E s x = FastCuts.name E s y → pos x = pos y → x = y) →
+            (∃ n, ∀ (v : V), pos v ≤ n) →
+              (FastCuts.Sep E s u P Q ↔ CutRecord.Decoded (FastCuts.name E s) pos (FastCuts.Report m P Q) u)
+@FastCuts.report_full : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V] {P Q : Set V}
+  {m : ↑(FastCuts.Node E s)},
+  (∀ x ∈ P, FastCuts.name E s x ≤ m) →
+    (∀ y ∈ Q, FastCuts.name E s y ≤ m) → CutRecord.FullBelow (FastCuts.name E s) (FastCuts.Report m P Q) m
+@FastCuts.report_width : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V] {P Q : Set V}
+  {m : ↑(FastCuts.Node E s)},
+  FastCuts.ConnectedAt E s →
+    ∀ {a b c : ↑(FastCuts.Node E s)},
+      CutRecord.Peak (FastCuts.name E s) (FastCuts.Report m P Q) a →
+        CutRecord.Peak (FastCuts.name E s) (FastCuts.Report m P Q) b →
+          CutRecord.Peak (FastCuts.name E s) (FastCuts.Report m P Q) c → a = b ∨ a = c ∨ b = c
+@FastCuts.represented : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} (x : ↑(FastCuts.Node E s)),
+  ∃ z, FastCuts.name E s z = x
+@FastCuts.restrict_whole : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s u : V}
+  {m : ↑(FastCuts.Node E s)} {C : Set V},
+  m ≠ ⊤ → m ≤ FastCuts.name E s u → FastCuts.Optimal E s u C → FastCuts.cluster m ⊆ C → FastCuts.Whole m (C ∩ ↑m)
+@FastCuts.same_envelope : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} {m : ↑(FastCuts.Node E s)}
+  (a : ↑(FastCuts.cluster m)), FastCuts.envelope E s ↑a = ↑m
+@FastCuts.strict_cross : ∀ {V : Type u_1} {G : FastCuts.Network V} {x y : V} {A B : Set V},
+  (x, y) ∈ G ∨ (y, x) ∈ G →
+    x ∈ A →
+      y ∉ A →
+        x ∉ B → y ∈ B → FastCuts.cost G (A ∩ B) + FastCuts.cost G (A ∪ B) + 2 ≤ FastCuts.cost G A + FastCuts.cost G B
+@FastCuts.three_minima : ∀ {V : Type u_1} {E : FastCuts.Network V} {s a b c : V} {A B C : Set V},
+  FastCuts.ConnectedAt E s →
+    FastCuts.MinSide E s a A →
+      FastCuts.MinSide E s b B → FastCuts.MinSide E s c C → a ∉ B ∪ C → b ∉ A ∪ C → c ∉ A ∪ B → ¬(A ∩ B ∩ C).Nonempty
+@FastCuts.topmost : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} [Fintype V] (a : ↑(FastCuts.Node E s)),
+  a ≤ FastCuts.name E s s
+@FastCuts.transfer : ∀ {V : Type u_1} {E : FastCuts.Network V} {u w x y : V} {A B : Set V},
+  FastCuts.MinSide E w u A →
+    x ∈ A → y ∉ A → FastCuts.MinSide E y u B → FastCuts.MinSide E y u (A ∪ B) ∧ FastCuts.crosses (A ∪ B) x y
+@FastCuts.two_sides : ∀ {V : Type u_1} {E : FastCuts.Network V} {s : V} {P T : Set V} [Fintype V],
+  FastCuts.ConnectedAt E s →
+    P.Nonempty →
+      FastCuts.EqualValues E s T →
+        ∀ (Q : Set V),
+          ∃ A B, FastCuts.Mark E s T P Q A ∧ FastCuts.Mark E s T P Q B ∧ ∀ u ∈ T, FastCuts.Hit E s P Q u ↔ u ∈ A ∪ B
+@FastCuts.whole_rule : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x y u a b : V}
+  {m : ↑(FastCuts.Node E s)} {A : Set V},
+  (x, y) ∈ E ∨ (y, x) ∈ E →
+    TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name E s u →
+              FastCuts.Whole m A →
+                a ∈ A → b ∉ A → (FastCuts.Unsplit m u x y ↔ FastCuts.Sep E s u (FastCuts.cluster m) {b})
+@FastCuts.whole_tie : ∀ {V : Type u_1} [inst : Fintype V] {E : FastCuts.Network V} {s x y u a b : V}
+  {m : ↑(FastCuts.Node E s)},
+  (x, y) ∈ E ∨ (y, x) ∈ E →
+    TwoForests.Lowest (FastCuts.name E s x) (FastCuts.name E s y) m →
+      m ≠ ⊤ →
+        FastCuts.Anchor m x a →
+          FastCuts.Anchor m y b →
+            m ≤ FastCuts.name E s u → (∀ (D : Set V), FastCuts.Whole m D → (a ∈ D ↔ b ∈ D)) → ¬FastCuts.Unsplit m u x y
+@FastCuts.witness_iff : ∀ {V : Type u_1} {G : FastCuts.Network V} {s u : V} {L R : Set V},
+  FastCuts.Witness G s u L R ↔ FastCuts.Sep G s u L R
+@ForestCost.Anti : {V : Type u_1} → (V → V → Prop) → Finset V → Prop
+@ForestCost.Bad : {V : Type u_1} → [Fintype V] → {d : ℕ} → (List V → V → Finset (Fin d)) → List V → ℕ → Finset V
+@ForestCost.Binary : {V : Type u_1} → (V → V → Prop) → Prop
+@ForestCost.Covers : {V : Type u_1} → {I : Type u_2} → (V → V → Prop) → (I → V → V → Prop) → Prop
+@ForestCost.Fork : {V : Type u_1} → {d : ℕ} → (List V → V → Finset (Fin d)) → ℕ → Prop
+@ForestCost.Graded : {V : Type u_1} → (V → V → Prop) → ℕ → Prop
+@ForestCost.Graded.height : ∀ {V : Type u_1} {h : ℕ} {r : V → V → Prop}, ForestCost.Graded r h → ForestCost.Height r h
+@ForestCost.Height : {V : Type u_1} → (V → V → Prop) → ℕ → Prop
+@ForestCost.Routing.Base.Adj : {V : Type u_1} → [PartialOrder V] → Finset V → V → V → Prop
+@ForestCost.Routing.Base.Adj.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {x : Finset V} {a b : V},
+  ForestCost.Routing.Base.Adj x a b → ForestCost.Routing.Base.Adj x b a
+@ForestCost.Routing.Base.Head : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → TwoForests.Priority V K → Finset V → V → V → Prop
+@ForestCost.Routing.Base.Head.move : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x : Finset V} {a b r : V} {p : TwoForests.Priority V K},
+  ForestCost.Routing.Base.Head p x a r → ForestCost.Routing.Base.InComp x a b → ForestCost.Routing.Base.Head p x b r
+@ForestCost.Routing.Base.Head.stable : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x v : Finset V} {a b r : V} {p : TwoForests.Priority V K},
+  ForestCost.Routing.Base.Head p v a r →
+    ForestCost.Routing.Cap x 2 →
+      ForestCost.Routing.UpIn v x → ForestCost.Routing.Base.Adj v a b → ForestCost.Routing.Base.Head p x a r
+@ForestCost.Routing.Base.Head.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x : Finset V} {a b r : V} {p : TwoForests.Priority V K},
+  ForestCost.Routing.Base.Head p x a r → ForestCost.Routing.Base.Head p x a b → r = b
+@ForestCost.Routing.Base.InComp : {V : Type u_1} → [PartialOrder V] → Finset V → V → V → Prop
+@ForestCost.Routing.Base.InComp.back : ∀ {V : Type u_1} [inst : PartialOrder V] {x : Finset V} {a b : V},
+  ForestCost.Routing.Base.InComp x a b → ForestCost.Routing.Base.InComp x b a
+@ForestCost.Routing.Base.InComp.enlarge : ∀ {V : Type u_1} [inst : PartialOrder V] {x v : Finset V} {a b : V},
+  ForestCost.Routing.UpIn v x → ForestCost.Routing.Base.InComp v a b → ForestCost.Routing.Base.InComp x a b
+@ForestCost.Routing.Base.InComp.inside : ∀ {V : Type u_1} [inst : PartialOrder V] {x : Finset V} {a b : V},
+  a ∈ x → ForestCost.Routing.Base.InComp x a b → b ∈ x
+@ForestCost.Routing.Base.Painted : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → TwoForests.Priority V K → Finset V → (V → Bool) → Prop
+@ForestCost.Routing.Base.head_exists : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  [Fintype V] (p : TwoForests.Priority V K) (x : Finset V) (a : V), ∃ r, ForestCost.Routing.Base.Head p x a r
+@ForestCost.Routing.Base.inherits : ∀ {V : Type u_1} [inst : PartialOrder V] {x : Finset V} {a b : V} {c d : V → Bool},
+  TwoForests.Proper (fun x_1 => x_1 ∈ x) c →
+    TwoForests.Proper (fun x_1 => x_1 ∈ x) d → ForestCost.Routing.Base.InComp x a b → c a = d a → c b = d b
+@ForestCost.Routing.Base.no_triple : ∀ {V : Type u_1} [inst : PartialOrder V] {T : Finset V},
+  ForestCost.Routing.Cap T 2 →
+    ∀ {a b c : V}, a ∈ T → b ∈ T → c ∈ T → TwoForests.Apart a b → TwoForests.Apart a c → TwoForests.Apart b c → False
+@ForestCost.Routing.Base.paint : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  [Fintype V] (p : TwoForests.Priority V K) {x : Finset V},
+  ForestCost.Routing.Cap x 2 → ∃ c, ForestCost.Routing.Base.Painted p x c
+@ForestCost.Routing.Base.stable_color : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x v : Finset V} {a b : V} {p : TwoForests.Priority V K} [Fintype V] {c d : V → Bool},
+  ForestCost.Routing.Base.Painted p x c →
+    ForestCost.Routing.Base.Painted p v d →
+      ForestCost.Routing.Cap x 2 → ForestCost.Routing.UpIn v x → ForestCost.Routing.Base.Adj v a b → c a = d a
+@ForestCost.Routing.Base.two_paint : ∀ {V : Type u_1} [inst : PartialOrder V] {T : Finset V},
+  ForestCost.Routing.Cap T 2 → ∃ c, TwoForests.Proper (fun x => x ∈ T) c
+@ForestCost.Routing.Base.walk_below : ∀ {V : Type u_1} [inst : PartialOrder V] {x v : Finset V} {a b r : V},
+  ForestCost.Routing.Cap x 2 →
+    ForestCost.Routing.UpIn v x →
+      ForestCost.Routing.Base.Adj v a b →
+        ForestCost.Routing.Base.InComp x a r → ∃ y, ForestCost.Routing.Base.InComp v a y ∧ r ≤ y
+@ForestCost.Routing.Cap : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → Prop
+@ForestCost.Routing.Cap.sub : ∀ {V : Type u_1} [inst : PartialOrder V] {S I : Finset V} {k : ℕ},
+  ForestCost.Routing.Cap S k → I ⊆ S → ForestCost.Routing.Cap I k
+ForestCost.Routing.Colours : ℕ → Type u_1 → Type u_1
+@ForestCost.Routing.Front : {V : Type u_1} → [PartialOrder V] → [Fintype V] → Finset V → ℕ → Finset V → Prop
+@ForestCost.Routing.Front.hit : ∀ {V : Type u_1} [inst : PartialOrder V] {A B H : Finset V} {x : V} {k : ℕ}
+  [inst_1 : Fintype V], ForestCost.Routing.Front H k A → ForestCost.Routing.Wide H k B → x ∈ A → ∃ y ∈ B, y ≤ x
+@ForestCost.Routing.Front.persist : ∀ {V : Type u_1} [inst : PartialOrder V] {A H I : Finset V} {k : ℕ}
+  [inst_1 : Fintype V],
+  ForestCost.Routing.Front H (k + 1) A →
+    ForestCost.Routing.UpIn I H →
+      ForestCost.Routing.Cap H (k + 1) → ¬ForestCost.Routing.Cap I k → ForestCost.Routing.Front I (k + 1) A
+@ForestCost.Routing.Front.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {A B H : Finset V} {k : ℕ}
+  [inst_1 : Fintype V], ForestCost.Routing.Front H k A → ForestCost.Routing.Front H k B → A = B
+@ForestCost.Routing.Independent : {V : Type u_1} → [PartialOrder V] → Finset V → Prop
+@ForestCost.Routing.Independent.sub : ∀ {V : Type u_1} [inst : PartialOrder V] {S I : Finset V},
+  ForestCost.Routing.Independent S → I ⊆ S → ForestCost.Routing.Independent I
+@ForestCost.Routing.Move : {V : Type u_1} → [PartialOrder V] → (V → V → V) → (V → V) → V → V → Prop
+ForestCost.Routing.Policy : Type u_1 → Type u_2 → Type (max u_1 u_2)
+@ForestCost.Routing.Progress : {V : Type u_1} → [PartialOrder V] → (V → V → V) → Prop
+@ForestCost.Routing.Routes : {V : Type u_1} →
+  [PartialOrder V] → {C : Type u_2} → (V → V → V) → ForestCost.Routing.Policy V C → ℕ → Prop
+@ForestCost.Routing.Seen : {V : Type u_1} → [PartialOrder V] → Finset V → V → Finset V
+ForestCost.Routing.Sufficient : (V : Type u_1) → [PartialOrder V] → (V → V → V) → ℕ → Type u_2 → Prop
+@ForestCost.Routing.Total : {V : Type u_1} → [PartialOrder V] → {C : Type u_2} → ForestCost.Routing.Policy V C → Prop
+@ForestCost.Routing.UpIn : {V : Type u_1} → [PartialOrder V] → Finset V → Finset V → Prop
+@ForestCost.Routing.Walk : {V : Type u_1} → [PartialOrder V] → (V → V → V) → (V → V) → V → V → Prop
+@ForestCost.Routing.Wide : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → Finset V → Prop
+@ForestCost.Routing.after_drop : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v : V} {k t : ℕ}
+  [inst_1 : Fintype V] {C : Type u_2} {F : ForestCost.Routing.Policy V C} {p : V → V → V},
+  ForestCost.Routing.Progress p →
+    1 ≤ k →
+      ForestCost.Routing.Total F →
+        ForestCost.Routing.Routes p F k →
+          x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+            ¬(ForestCost.Routing.Seen (ForestCost.Routing.level R k (t + 2)) v).Nonempty →
+              ForestCost.Routing.Cap (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v) k →
+                ∃ c₂,
+                  ∀ (j : Fin (k + 1)) (c₁ : C),
+                    ForestCost.Routing.Walk p (ForestCost.Routing.lift F R (ForestCost.Routing.phase t, j, c₁, c₂)) v x
+@ForestCost.Routing.at_high : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k : ℕ} {C : Type u_2}
+  {F : ForestCost.Routing.Policy V C} [inst_1 : Fintype V] {c : ForestCost.Routing.Colours k C},
+  (ForestCost.Routing.Seen (ForestCost.Routing.level R k (ForestCost.Routing.top R k v c.1)) v).Nonempty →
+    ForestCost.Routing.lift F R c v ∈
+      ForestCost.Routing.Seen (ForestCost.Routing.level R k (ForestCost.Routing.top R k v c.1)) v
+@ForestCost.Routing.at_top : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k t : ℕ} {e : Fin 4},
+  1 ≤ k →
+    (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v).Nonempty →
+      t % 2 = ↑e % 2 →
+        ¬(ForestCost.Routing.Seen (ForestCost.Routing.level R k (t + 2)) v).Nonempty →
+          ForestCost.Routing.top R k v e = t
+@ForestCost.Routing.avoid : {V : Type u_1} → [PartialOrder V] → Finset V → V → Finset V
+@ForestCost.Routing.barrier_choice : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k t : ℕ}
+  {C : Type u_2} {F : ForestCost.Routing.Policy V C} [inst_1 : Fintype V] {c : ForestCost.Routing.Colours k C},
+  ForestCost.Routing.top R k v c.1 = t →
+    (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v).Nonempty →
+      t % 4 ≠ ↑c.1 →
+        ForestCost.Routing.lift F R c v =
+          ForestCost.Routing.first (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v) v
+@ForestCost.Routing.before_drop : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v : V} {k t : ℕ}
+  [inst_1 : Fintype V] {C : Type u_2} {F : ForestCost.Routing.Policy V C} {p : V → V → V},
+  ForestCost.Routing.Progress p →
+    1 ≤ k →
+      ForestCost.Routing.Total F →
+        ForestCost.Routing.Routes p F k →
+          ForestCost.Routing.Cap (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v) (k + 1) →
+            x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+              ¬(ForestCost.Routing.Seen (ForestCost.Routing.level R k (t + 2)) v).Nonempty →
+                ¬ForestCost.Routing.Cap (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v) k →
+                  ∃ c, c.1 = ForestCost.Routing.phase t ∧ ForestCost.Routing.Walk p (ForestCost.Routing.lift F R c) v x
+@ForestCost.Routing.between_level : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v : V} {k j t : ℕ},
+  1 ≤ k →
+    j ≤ t →
+      x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+        (ForestCost.Routing.Seen (ForestCost.Routing.level R k j) v).Nonempty
+@ForestCost.Routing.cap_one : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} {x y : V},
+  ForestCost.Routing.Cap S 1 → x ∈ S → y ∈ S → x ≤ y ∨ y ≤ x
+@ForestCost.Routing.chain_routes : ∀ {V : Type u_1} [inst : PartialOrder V] {p : V → V → V} [Fintype V],
+  ForestCost.Routing.Progress p → ForestCost.Routing.Sufficient V p 1 Unit
+@ForestCost.Routing.channel : {V : Type u_1} → [PartialOrder V] → [Fintype V] → Finset V → Bool → Finset V
+@ForestCost.Routing.channel_chain : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} {x y : V}
+  [inst_1 : Fintype V] {b : Bool},
+  ForestCost.Routing.Cap S 2 → x ∈ ForestCost.Routing.channel S b → y ∈ ForestCost.Routing.channel S b → x ≤ y ∨ y ≤ x
+@ForestCost.Routing.channel_mem : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} {x : V} [inst_1 : Fintype V]
+  {b : Bool},
+  x ∈ ForestCost.Routing.channel S b ↔ x ∈ S ∧ ∀ y ∈ S, TwoForests.Apart x y → ForestCost.Routing.paintOf S x = b
+@ForestCost.Routing.channel_stable : ∀ {V : Type u_1} [inst : PartialOrder V] {S I : Finset V} {x : V}
+  [inst_1 : Fintype V] {b : Bool},
+  ForestCost.Routing.Cap S 2 →
+    ForestCost.Routing.UpIn I S → x ∈ I → x ∈ ForestCost.Routing.channel S b → x ∈ ForestCost.Routing.channel I b
+@ForestCost.Routing.constant : ∀ {V : Type u_1} [inst : PartialOrder V] {H I : Finset V} {k : ℕ} [inst_1 : Fintype V],
+  ForestCost.Routing.UpIn I H →
+    ForestCost.Routing.Cap H (k + 1) →
+      ¬ForestCost.Routing.Cap I k → ForestCost.Routing.front I (k + 1) = ForestCost.Routing.front H (k + 1)
+@ForestCost.Routing.decreasing : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {k j i : ℕ},
+  i ≤ j → ForestCost.Routing.remain R k j ⊆ ForestCost.Routing.remain R k i
+@ForestCost.Routing.downclosed : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x y : V} {k j : ℕ},
+  x ∈ R → y ∈ ForestCost.Routing.remain R k j → x ≤ y → x ∈ ForestCost.Routing.remain R k j
+@ForestCost.Routing.dual : {V : Type u_1} → [PartialOrder V] → [Fintype V] → ForestCost.Routing.Policy V Bool
+@ForestCost.Routing.dual_total : ∀ {V : Type u_1} [inst : PartialOrder V] [inst_1 : Fintype V],
+  ForestCost.Routing.Total ForestCost.Routing.dual
+@ForestCost.Routing.eligible : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k j : ℕ} {e : Fin 4},
+  1 ≤ k →
+    (j ∈ ForestCost.Routing.indices R k v e ↔
+      (ForestCost.Routing.Seen (ForestCost.Routing.level R k j) v).Nonempty ∧ j % 2 = ↑e % 2)
+@ForestCost.Routing.exists_front : ∀ {V : Type u_1} [inst : PartialOrder V] {H : Finset V} {k : ℕ} [inst_1 : Fintype V],
+  ForestCost.Routing.Cap H (k + 1) → ¬ForestCost.Routing.Cap H k → ∃ A, ForestCost.Routing.Front H (k + 1) A
+@ForestCost.Routing.exists_level : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x : V} {k : ℕ},
+  1 ≤ k → x ∈ R → ∃ i, x ∈ ForestCost.Routing.level R k i
+@ForestCost.Routing.extremes : ∀ {V : Type u_1} [inst : PartialOrder V] {A B : Finset V},
+  ForestCost.Routing.Independent A →
+    ForestCost.Routing.Independent B →
+      ForestCost.Routing.high (A ∪ B) ∪ ForestCost.Routing.low (A ∪ B) = A ∪ B ∧
+        A ∩ B ⊆ ForestCost.Routing.high (A ∪ B) ∩ ForestCost.Routing.low (A ∪ B)
+@ForestCost.Routing.first : {V : Type u_1} → [PartialOrder V] → Finset V → V → V
+@ForestCost.Routing.first_best : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V},
+  S.Nonempty →
+    ∀ (v : V),
+      ForestCost.Routing.first S v ∈ S ∧
+        ∀ z ∈ S, ForestCost.Routing.priority z ≤ ForestCost.Routing.priority (ForestCost.Routing.first S v)
+@ForestCost.Routing.first_same : ∀ {V : Type u_1} [inst : PartialOrder V] {S I : Finset V} {v w : V},
+  I ⊆ S → S.Nonempty → ForestCost.Routing.first S v ∈ I → ForestCost.Routing.first I w = ForestCost.Routing.first S v
+@ForestCost.Routing.first_top : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} {y v : V},
+  S.Nonempty → y ∈ S → ForestCost.Routing.first S v ≤ y → y = ForestCost.Routing.first S v
+@ForestCost.Routing.follow_until : ∀ {V : Type u_1} [inst : PartialOrder V] {x v : V} {p : V → V → V} {f : V → V},
+  ForestCost.Routing.Progress p →
+    ForestCost.Routing.Walk p f v x →
+      ∀ (D : V → Prop),
+        ∃ w,
+          v ≤ w ∧
+            w ≤ x ∧
+              (w = x ∨ ¬D w) ∧
+                ∀ (g : V → V), (∀ (z : V), v ≤ z → z < x → D z → g z = f z) → ForestCost.Routing.Walk p g v w
+@ForestCost.Routing.front : {V : Type u_1} → [PartialOrder V] → [Fintype V] → Finset V → ℕ → Finset V
+@ForestCost.Routing.front_ok : ∀ {V : Type u_1} [inst : PartialOrder V] {H : Finset V} {k : ℕ} [inst_1 : Fintype V],
+  ForestCost.Routing.Cap H (k + 1) →
+    ¬ForestCost.Routing.Cap H k → ForestCost.Routing.Front H (k + 1) (ForestCost.Routing.front H (k + 1))
+@ForestCost.Routing.full : ∀ {V : Type u_1} [inst : PartialOrder V] {H : Finset V} {k : ℕ},
+  ForestCost.Routing.Cap H (k + 1) → ¬ForestCost.Routing.Cap H k → ∃ A, ForestCost.Routing.Wide H (k + 1) A
+@ForestCost.Routing.gone : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x : V} {k j : ℕ},
+  x ∈ ForestCost.Routing.level R k j → x ∉ ForestCost.Routing.remain R k (j + 1)
+@ForestCost.Routing.high : {V : Type u_1} → [PartialOrder V] → Finset V → Finset V
+@ForestCost.Routing.ideal_sub : ∀ {V : Type u_1} [inst : PartialOrder V] {v : V} {I R : Finset V},
+  I ⊆ R → ForestCost.Routing.Seen I v ⊆ ForestCost.Routing.Seen R v
+@ForestCost.Routing.imitate : ∀ {V : Type u_1} [inst : PartialOrder V] {x v : V} {p : V → V → V} {f g : V → V},
+  ForestCost.Routing.Progress p →
+    ForestCost.Routing.Walk p f v x → (∀ (z : V), v ≤ z → z < x → g z = f z) → ForestCost.Routing.Walk p g v x
+@ForestCost.Routing.indices : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → V → Fin 4 → Finset ℕ
+@ForestCost.Routing.inevitable : ∀ {V : Type u_1} [inst : PartialOrder V] {x v : V} {p : V → V → V} {f : V → V}
+  [Fintype V],
+  ForestCost.Routing.Progress p →
+    v ≤ x → (∀ (z : V), v ≤ z → z < x → z < f z ∧ f z ≤ x) → ForestCost.Routing.Walk p f v x
+@ForestCost.Routing.last : {V : Type u_1} → [PartialOrder V] → Finset V → V → V
+@ForestCost.Routing.last_best : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V},
+  S.Nonempty →
+    ∀ (v : V),
+      ForestCost.Routing.last S v ∈ S ∧
+        ∀ z ∈ S, ForestCost.Routing.priority (ForestCost.Routing.last S v) ≤ ForestCost.Routing.priority z
+@ForestCost.Routing.layer : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x : V} {k i : ℕ},
+  x ∈ ForestCost.Routing.level R k i ↔
+    x ∈ ForestCost.Routing.remain R k i ∧ ForestCost.Routing.Cap ({x_1 ∈ ForestCost.Routing.remain R k i | x ≤ x_1}) k
+@ForestCost.Routing.layer_routes : ∀ {V : Type u_1} [inst : PartialOrder V] {k : ℕ} [inst_1 : Fintype V] {C : Type u_2}
+  {F : ForestCost.Routing.Policy V C} {p : V → V → V},
+  ForestCost.Routing.Progress p →
+    1 ≤ k →
+      ForestCost.Routing.Total F →
+        ForestCost.Routing.Routes p F k → ForestCost.Routing.Routes p (ForestCost.Routing.lift F) (k + 1)
+@ForestCost.Routing.level : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → ℕ → Finset V
+@ForestCost.Routing.level_sub : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {k j : ℕ},
+  ForestCost.Routing.level R k j ⊆ R
+@ForestCost.Routing.lift : {V : Type u_1} →
+  [PartialOrder V] →
+    {k : ℕ} →
+      {C : Type u_2} → [Fintype V] → ForestCost.Routing.Policy V C → Finset V → ForestCost.Routing.Colours k C → V → V
+@ForestCost.Routing.lifted_total : ∀ {V : Type u_1} [inst : PartialOrder V] {k : ℕ} {C : Type u_2}
+  {F : ForestCost.Routing.Policy V C} [inst_1 : Fintype V], ForestCost.Routing.Total (ForestCost.Routing.lift F)
+@ForestCost.Routing.local_cap : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k j : ℕ},
+  ForestCost.Routing.Cap (ForestCost.Routing.Seen R v) (k + 1) →
+    ForestCost.Routing.Cap (ForestCost.Routing.Seen (ForestCost.Routing.level R k j) v) (k + 1)
+@ForestCost.Routing.low : {V : Type u_1} → [PartialOrder V] → Finset V → Finset V
+@ForestCost.Routing.marked : {V : Type u_1} → {k : ℕ} → Finset V → Fin (k + 1) → V → V
+@ForestCost.Routing.maximal : ∀ {V : Type u_1} [inst : PartialOrder V] {A H : Finset V} {x : V} {k : ℕ},
+  ForestCost.Routing.Cap H k → ForestCost.Routing.Wide H k A → x ∈ H → ∃ y ∈ A, x ≤ y ∨ y ≤ x
+@ForestCost.Routing.miss : ∀ {V : Type u_1} [inst : PartialOrder V] {R A : Finset V} {x v : V} {k t : ℕ},
+  x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+    ForestCost.Routing.Wide (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v) (k + 1) A → ∃ z ∈ A, ¬x ≤ z
+@ForestCost.Routing.named : ∀ {V : Type u_1} {A : Finset V} {x : V} {k : ℕ},
+  A.card = k + 1 → x ∈ A → ∃ j, ∀ (v : V), ForestCost.Routing.marked A j v = x
+@ForestCost.Routing.number : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → V → ℕ
+@ForestCost.Routing.number_eq : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x : V} {k j : ℕ},
+  x ∈ ForestCost.Routing.level R k j → ForestCost.Routing.number R k x = j
+@ForestCost.Routing.on_graph : ∀ {V : Type u_1} [inst : PartialOrder V] [Fintype V] {k : ℕ} (r : V → V → Prop),
+  0 < k →
+    (∀ (x : V), ¬r x x) →
+      (∀ (v y : V), v ≤ y ↔ Relation.ReflTransGen r v y) → ForestCost.Width r k → ∃ f, ForestCost.Covers r f
+@ForestCost.Routing.on_layer : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v w : V} {k t : ℕ}
+  {e : Fin 4},
+  1 ≤ k →
+    x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+      ¬(ForestCost.Routing.Seen (ForestCost.Routing.level R k (t + 2)) v).Nonempty →
+        e = ForestCost.Routing.phase t → v ≤ w → w < x → ForestCost.Routing.top R k w e = t
+@ForestCost.Routing.ordered : ∀ {V : Type u_1} [inst : PartialOrder V] {v w : V} {p : V → V → V} {f : V → V},
+  ForestCost.Routing.Progress p → ForestCost.Routing.Walk p f v w → v ≤ w
+@ForestCost.Routing.p_inj : ∀ {V : Type u_1} [inst : PartialOrder V], Function.Injective ForestCost.Routing.priority
+@ForestCost.Routing.p_mono : ∀ {V : Type u_1} [inst : PartialOrder V], Monotone ForestCost.Routing.priority
+@ForestCost.Routing.paintOf : {V : Type u_1} → [PartialOrder V] → [Fintype V] → Finset V → V → Bool
+@ForestCost.Routing.painted : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} [inst_1 : Fintype V],
+  ForestCost.Routing.Cap S 2 →
+    ForestCost.Routing.Base.Painted (TwoForests.somePriority V) S (ForestCost.Routing.paintOf S)
+ForestCost.Routing.phase : ℕ → Fin 4
+@ForestCost.Routing.priority : {V : Type u_1} → [PartialOrder V] → V → LinearExtension V
+@ForestCost.Routing.raise : ∀ {V : Type u_1} [inst : PartialOrder V] {A B H : Finset V} {k : ℕ},
+  ForestCost.Routing.Cap H k →
+    ForestCost.Routing.Wide H k A →
+      ForestCost.Routing.Wide H k B → ForestCost.Routing.Wide H k (ForestCost.Routing.high (A ∪ B))
+@ForestCost.Routing.recursive_choice : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k t : ℕ}
+  {C : Type u_2} {F : ForestCost.Routing.Policy V C} [inst_1 : Fintype V] {c : ForestCost.Routing.Colours k C},
+  ForestCost.Routing.top R k v c.1 = t →
+    t % 4 = ↑c.1 →
+      ForestCost.Routing.stage F (ForestCost.Routing.level R k t) c v ∈
+          ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+        ForestCost.Routing.lift F R c v = ForestCost.Routing.stage F (ForestCost.Routing.level R k t) c v
+@ForestCost.Routing.reduced : ∀ {V : Type u_1} [inst : PartialOrder V] {R A : Finset V} {x v : V} {k : ℕ}
+  [inst_1 : Fintype V],
+  ForestCost.Routing.Cap (ForestCost.Routing.Seen R v) (k + 1) →
+    ForestCost.Routing.Front (ForestCost.Routing.Seen R v) (k + 1) A →
+      x ∈ A → ForestCost.Routing.Cap (ForestCost.Routing.Seen (ForestCost.Routing.avoid R x) v) k
+@ForestCost.Routing.remain : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → ℕ → Finset V
+@ForestCost.Routing.remain_sub : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {k j : ℕ},
+  ForestCost.Routing.remain R k j ⊆ R
+@ForestCost.Routing.rename : ∀ {V : Type u_1} [inst : PartialOrder V] {k : ℕ} {p : V → V → V} {C : Type u_2}
+  [inst_1 : Fintype C] {d : ℕ},
+  Fintype.card C = d → ForestCost.Routing.Sufficient V p k C → ForestCost.Routing.Sufficient V p k (Fin d)
+@ForestCost.Routing.retained : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x : V} {k i : ℕ},
+  x ∈ ForestCost.Routing.remain R k (i + 1) ↔
+    x ∈ ForestCost.Routing.remain R k i ∧ ¬ForestCost.Routing.Cap ({x_1 ∈ ForestCost.Routing.remain R k i | x ≤ x_1}) k
+@ForestCost.Routing.rise : ∀ {V : Type u_1} [inst : PartialOrder V] {A B H : Finset V} {k : ℕ} [inst_1 : Fintype V],
+  ForestCost.Routing.Cap H k →
+    ForestCost.Routing.Wide H k A →
+      ForestCost.Routing.Wide H k B →
+        ForestCost.Routing.shadow (ForestCost.Routing.high (A ∪ B)) ⊆ ForestCost.Routing.shadow A
+@ForestCost.Routing.seen_mem : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v : V},
+  x ∈ ForestCost.Routing.Seen R v ↔ x ∈ R ∧ v < x
+@ForestCost.Routing.seen_up : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v w : V},
+  v ≤ w → ForestCost.Routing.UpIn (ForestCost.Routing.Seen R w) (ForestCost.Routing.Seen R v)
+@ForestCost.Routing.shadow : {V : Type u_1} → [PartialOrder V] → [Fintype V] → Finset V → Finset V
+@ForestCost.Routing.stage : {V : Type u_1} →
+  [PartialOrder V] →
+    {k : ℕ} →
+      {C : Type u_2} → [Fintype V] → ForestCost.Routing.Policy V C → Finset V → ForestCost.Routing.Colours k C → V → V
+@ForestCost.Routing.sync : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x v : V} {k t : ℕ}
+  [inst_1 : Fintype V] {C : Type u_2} {F : ForestCost.Routing.Policy V C} {p : V → V → V},
+  ForestCost.Routing.Progress p →
+    1 ≤ k →
+      ForestCost.Routing.Cap (ForestCost.Routing.Seen R v) (k + 1) →
+        x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+          ∃ w,
+            v ≤ w ∧
+              x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) w ∧
+                ¬(ForestCost.Routing.Seen (ForestCost.Routing.level R k (t + 2)) w).Nonempty ∧
+                  ∀ (c : ForestCost.Routing.Colours k C),
+                    c.1 = ForestCost.Routing.phase t → ForestCost.Routing.Walk p (ForestCost.Routing.lift F R c) v w
+@ForestCost.Routing.tiny : ∀ {V : Type u_1} [inst : PartialOrder V] {S : Finset V} {k : ℕ},
+  1 ≤ k → S.Nonempty → ∀ (x : V), ForestCost.Routing.Cap ({x_1 ∈ S | ForestCost.Routing.first S x ≤ x_1}) k
+@ForestCost.Routing.top : {V : Type u_1} → [PartialOrder V] → Finset V → ℕ → V → Fin 4 → ℕ
+@ForestCost.Routing.top_info : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {v : V} {k t : ℕ} {e : Fin 4},
+  1 ≤ k →
+    (ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v).Nonempty →
+      t % 2 = ↑e % 2 →
+        t ≤ ForestCost.Routing.top R k v e ∧
+          (ForestCost.Routing.Seen (ForestCost.Routing.level R k (ForestCost.Routing.top R k v e)) v).Nonempty ∧
+            ForestCost.Routing.top R k v e % 2 = ↑e % 2
+@ForestCost.Routing.top_of_high : ∀ {V : Type u_1} [inst : PartialOrder V] {H : Finset V} {x : V},
+  x ∈ ForestCost.Routing.high H → ∀ y ∈ H, x ≤ y → x = y
+@ForestCost.Routing.two_apart : ∀ {V : Type u_1} [inst : PartialOrder V] {R : Finset V} {x y v : V} {k j t : ℕ},
+  ForestCost.Routing.Cap (ForestCost.Routing.Seen R v) (k + 1) →
+    t + 2 ≤ j →
+      x ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k t) v →
+        y ∈ ForestCost.Routing.Seen (ForestCost.Routing.level R k j) v → y < x
+@ForestCost.Routing.two_routes : ∀ {V : Type u_1} [inst : PartialOrder V] [Fintype V] {p : V → V → V},
+  ForestCost.Routing.Progress p → ForestCost.Routing.Sufficient V p 2 Bool
+@ForestCost.Routing.universal : ∀ {V : Type u_1} [inst : PartialOrder V] [Fintype V] {k : ℕ} {p : V → V → V},
+  ForestCost.Routing.Progress p → 0 < k → ForestCost.Routing.Sufficient V p k (Fin (ForestCost.limit k))
+@ForestCost.Targets.Next : {V : Type u_1} → (V → V → Prop) → (V → V → V) → Prop
+@ForestCost.Targets.Serves : {V : Type u_1} → {I : Type u_2} → (V → V → Prop) → Finset V → (I → V → V → Prop) → Prop
+@ForestCost.Targets.Track : {V : Type u_1} →
+  [Fintype V] → (V → V → Prop) → Finset V → (V → V → V) → Finset ℕ → V → V → Prop
+@ForestCost.Targets.View : {V : Type u_1} → (V → V → Prop) → Finset V → V → Finset V
+@ForestCost.Targets.antichain : ∀ {V : Type u_1} [Fintype V] {h : ℕ} {r : V → V → Prop} {R : Finset V},
+  (∀ (a : V), ¬r a a) →
+    (∀ (a b : V), Relation.ReflTransGen r a b → Relation.ReflTransGen r b a → a = b) →
+      ForestCost.Width r (h + 1) → ForestCost.Anti r R → ∃ f, ForestCost.Targets.Serves r R f
+@ForestCost.Targets.child_member : ∀ {d h : ℕ} {A : Type} [inst : LinearOrder A] {a : A} {p : List A}
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop} {i : Fin d}
+  {v w : ForestCost.Words.Vertex A h},
+  ↑v = ForestCost.Words.key p a → ↑w = [a] → Relation.ReflTransGen (f i) v w → i ∈ ForestCost.Words.palette f p a
+@ForestCost.Targets.extend : ∀ {V : Type u_1} {R S : Finset V} {x : V} [inst : Fintype V],
+  S ⊆ R →
+    x ∈ S →
+      ∀ {bits : Finset ℕ},
+        bits ⊆ ForestCost.Targets.prefixSet S →
+          bits.card = (ForestCost.Targets.smaller S x).card →
+            ∃ out ⊆ ForestCost.Targets.prefixSet R,
+              out.card = (ForestCost.Targets.smaller R x).card ∧ out ∩ ForestCost.Targets.prefixSet S = bits
+@ForestCost.Targets.forced_parent : ∀ {d h : ℕ} {A : Type} [inst : LinearOrder A] {a b : A} {p : List A}
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop},
+  (∀ (i : Fin d) (x y : ForestCost.Words.Vertex A h), f i x y → ForestCost.Words.Step x y) →
+    a ∉ p →
+      a ≠ b →
+        ∀ {i : Fin d},
+          i ∈ ForestCost.Words.palette f (b :: p) a →
+            i ∈ ForestCost.Words.palette f p a ∧
+              ∃ v u, ↑v = ForestCost.Words.key (b :: p) a ∧ ↑u = ForestCost.Words.key p a ∧ f i v u
+@ForestCost.Targets.graded_dag : ∀ {V : Type u_1} {r : V → V → Prop} {h : ℕ},
+  ForestCost.Graded r h →
+    (∀ (v : V), ¬r v v) ∧ ∀ (a b : V), Relation.ReflTransGen r a b → Relation.ReflTransGen r b a → a = b
+@ForestCost.Targets.hop : ∀ {V : Type u_1} (r : V → V → Prop), ∃ p, ForestCost.Targets.Next r p
+@ForestCost.Targets.key : {V : Type u_1} → [inst : Fintype V] → V → Fin (Fintype.card V)
+@ForestCost.Targets.pad : ∀ {V : Type u_1} {r : V → V → Prop} {n d : ℕ} {R : Finset V},
+  d ≤ n → (∃ f, ForestCost.Targets.Serves r R f) → ∃ g, ForestCost.Targets.Serves r R g
+@ForestCost.Targets.prefixSet : {V : Type u_1} → Finset V → Finset ℕ
+@ForestCost.Targets.prefix_mono : ∀ {V : Type u_1} {R S : Finset V},
+  S ⊆ R → ForestCost.Targets.prefixSet S ⊆ ForestCost.Targets.prefixSet R
+@ForestCost.Targets.program : ∀ {V : Type u_1} [inst : Fintype V] {r : V → V → Prop} {R : Finset V} {v x : V},
+  (∀ (a : V), ¬r a a) →
+    (∀ (a b : V), Relation.ReflTransGen r a b → Relation.ReflTransGen r b a → a = b) →
+      ∀ {p : V → V → V},
+        ForestCost.Targets.Next r p →
+          x ∈ ForestCost.Targets.View r R v →
+            ∃ bits ⊆ ForestCost.Targets.prefixSet (ForestCost.Targets.View r R v),
+              bits.card = (ForestCost.Targets.smaller (ForestCost.Targets.View r R v) x).card ∧
+                ∀ (C : Finset ℕ),
+                  C ∩ ForestCost.Targets.prefixSet (ForestCost.Targets.View r R v) = bits →
+                    Relation.ReflTransGen (ForestCost.Targets.Track r R p C) v x
+@ForestCost.Targets.rank_lt : ∀ {V : Type u_1} {S : Finset V} {x : V} [inst : Fintype V],
+  x ∈ S → (ForestCost.Targets.smaller S x).card < S.card
+@ForestCost.Targets.rank_strict : ∀ {V : Type u_1} {S : Finset V} {x y : V} [inst : Fintype V],
+  x ∈ S →
+    ForestCost.Targets.key x < ForestCost.Targets.key y →
+      (ForestCost.Targets.smaller S x).card < (ForestCost.Targets.smaller S y).card
+@ForestCost.Targets.root_fork : ∀ {d h : ℕ} {A : Type} [inst : LinearOrder A]
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop}
+  [inst_1 : Fintype (ForestCost.Words.Vertex A h)],
+  ForestCost.Targets.Serves ForestCost.Words.Step (ForestCost.Targets.roots ForestCost.Words.Step) f →
+    ForestCost.Fork (ForestCost.Words.palette f) h
+@ForestCost.Targets.roots : {V : Type u_1} → (V → V → Prop) → [Fintype V] → Finset V
+@ForestCost.Targets.roots_anti : ∀ {V : Type u_1} [inst : Fintype V] (r : V → V → Prop),
+  ForestCost.Anti r (ForestCost.Targets.roots r)
+ForestCost.Targets.roots_exact : ∀ (h : ℕ),
+  ∃ V x r,
+    ForestCost.Graded r h ∧
+      ForestCost.Binary r ∧
+        ForestCost.Width r (h + 1) ∧
+          ForestCost.Anti r (ForestCost.Targets.roots r) ∧
+            ∀ (d : ℕ), (∃ f, ForestCost.Targets.Serves r (ForestCost.Targets.roots r) f) ↔ 2 ^ h ≤ d
+@ForestCost.Targets.shrink : ∀ {V : Type u_1} {r : V → V → Prop} {R : Finset V} {u w : V},
+  (∀ (a b : V), Relation.ReflTransGen r a b → Relation.ReflTransGen r b a → a = b) →
+    r u w → ForestCost.Targets.View r R w ⊆ ForestCost.Targets.View r R u
+@ForestCost.Targets.smaller : {V : Type u_1} → [Fintype V] → Finset V → V → Finset V
+@ForestCost.Targets.smaller_mono : ∀ {V : Type u_1} {R S : Finset V} {x : V} [inst : Fintype V],
+  S ⊆ R → ForestCost.Targets.smaller S x ⊆ ForestCost.Targets.smaller R x
+@ForestCost.Targets.sparse : ∀ {V : Type u_1} [Fintype V] {h : ℕ} {r : V → V → Prop} {R : Finset V},
+  (∀ (a : V), ¬r a a) →
+    (∀ (a b : V), Relation.ReflTransGen r a b → Relation.ReflTransGen r b a → a = b) →
+      (∀ (v : V), (ForestCost.Targets.View r R v).card ≤ h + 1) → ∃ f, ForestCost.Targets.Serves r R f
+@ForestCost.Targets.unique_rank : ∀ {V : Type u_1} {S : Finset V} {x y : V} [inst : Fintype V],
+  x ∈ S → y ∈ S → (ForestCost.Targets.smaller S x).card = (ForestCost.Targets.smaller S y).card → x = y
+@ForestCost.Targets.visible : ∀ {V : Type u_1} {r : V → V → Prop} {R : Finset V} {v x : V},
+  x ∈ ForestCost.Targets.View r R v ↔ x ∈ R ∧ Relation.ReflTransGen r v x ∧ v ≠ x
+@ForestCost.Width : {V : Type u_1} → (V → V → Prop) → ℕ → Prop
+@ForestCost.Words.Step : {A : Type u_1} →
+  {h : ℕ} → [LinearOrder A] → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop
+ForestCost.Words.Vertex : Type u_1 → ℕ → Type u_1
+ForestCost.Words.allWords : (A : Type u_1) → [Fintype A] → (h : ℕ) → Fintype (ForestCost.Words.Vertex A h)
+@ForestCost.Words.atWord : {A : Type u_1} →
+  {h : ℕ} → [LinearOrder A] → (p : List A) → A → p.length ≤ h → ForestCost.Words.Vertex A h
+@ForestCost.Words.binary : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A], ForestCost.Binary ForestCost.Words.Step
+@ForestCost.Words.bound : ∀ {A : Type u_1} [inst : LinearOrder A] {d h : ℕ}
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop} [inst_1 : Fintype A],
+  ForestCost.loss d h < Fintype.card A → ForestCost.Covers ForestCost.Words.Step f → 2 ^ h ≤ d
+@ForestCost.Words.choices : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {a b : A} {p : List A}
+  {v w : ForestCost.Words.Vertex A h},
+  ↑v = ForestCost.Words.key (b :: p) a →
+    ForestCost.Words.Step v w → ↑w = ForestCost.Words.key p a ∨ ↑w = ForestCost.Words.key p b
+@ForestCost.Words.cone : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {a : A} {p : List A}
+  {v z : ForestCost.Words.Vertex A h},
+  ↑v = ForestCost.Words.key p a →
+    Relation.ReflTransGen ForestCost.Words.Step v z →
+      (∃ b q w, p = b :: q ∧ ↑w = ForestCost.Words.key q b ∧ Relation.ReflTransGen ForestCost.Words.Step w z) ∨
+        ∃ q, q <:+ p ∧ ↑z = ForestCost.Words.key q a
+ForestCost.Words.fewer : ∀ (h : ℕ),
+  ∃ V x r, ForestCost.Graded r h ∧ ForestCost.Binary r ∧ ForestCost.Width r (h + 1) ∧ ¬∃ f, ForestCost.Covers r f
+@ForestCost.Words.follow : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {a : A} {p q : List A}
+  {v w : ForestCost.Words.Vertex A h},
+  ↑v = ForestCost.Words.key p a →
+    ↑w = ForestCost.Words.key q a → q <:+ p → Relation.ReflTransGen ForestCost.Words.Step v w
+@ForestCost.Words.fork : ∀ {A : Type u_1} [inst : LinearOrder A] {d h : ℕ}
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop},
+  ForestCost.Covers ForestCost.Words.Step f → ForestCost.Fork (ForestCost.Words.palette f) h
+@ForestCost.Words.graded : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A], ForestCost.Graded ForestCost.Words.Step h
+@ForestCost.Words.key : {A : Type u_1} → [LinearOrder A] → List A → A → List A
+@ForestCost.Words.pair_eq : ∀ {A : Type u_1} [inst : LinearOrder A] {a b : A} {p : List A} {x y : A} {l : List A},
+  ForestCost.Words.key (b :: p) a = ForestCost.Words.key (y :: l) x → p = l ∧ (a = x ∧ b = y ∨ a = y ∧ b = x)
+@ForestCost.Words.palette : {A : Type u_1} →
+  [LinearOrder A] →
+    {d h : ℕ} → (Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop) → List A → A → Finset (Fin d)
+@ForestCost.Words.shorter : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {v w : ForestCost.Words.Vertex A h},
+  ForestCost.Words.Step v w → (↑v).length = (↑w).length + 1 ∧ 0 < (↑w).length
+@ForestCost.Words.support : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {v w : ForestCost.Words.Vertex A h},
+  Relation.ReflTransGen ForestCost.Words.Step v w → ∀ a ∈ ↑w, a ∈ ↑v
+@ForestCost.Words.swap : ∀ {A : Type u_1} [inst : LinearOrder A] {a b : A} {p : List A},
+  ForestCost.Words.key (b :: p) a = ForestCost.Words.key (a :: p) b
+@ForestCost.Words.unique_parent : ∀ {A : Type u_1} [inst : LinearOrder A] {d h : ℕ} {a b : A} {p : List A}
+  {f : Fin d → ForestCost.Words.Vertex A h → ForestCost.Words.Vertex A h → Prop},
+  ForestCost.Covers ForestCost.Words.Step f →
+    a ∉ p →
+      a ≠ b →
+        ∀ {i : Fin d},
+          i ∈ ForestCost.Words.palette f (b :: p) a →
+            i ∈ ForestCost.Words.palette f p a ∧
+              ∃ v u, ↑v = ForestCost.Words.key (b :: p) a ∧ ↑u = ForestCost.Words.key p a ∧ f i v u
+@ForestCost.Words.width : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A],
+  ForestCost.Width ForestCost.Words.Step (h + 1)
+@ForestCost.Words.width_key : ∀ {A : Type u_1} {h : ℕ} [inst : LinearOrder A] {a : A} {p : List A}
+  {v : ForestCost.Words.Vertex A h},
+  ↑v = ForestCost.Words.key p a →
+    ∀ (S : Finset (ForestCost.Words.Vertex A h)),
+      (∀ x ∈ S, Relation.ReflTransGen ForestCost.Words.Step v x) →
+        ForestCost.Anti ForestCost.Words.Step S → S.card ≤ p.length + 1
+ForestCost.binary_exact : ∀ (h : ℕ),
+  ∃ V x r,
+    ForestCost.Graded r h ∧
+      ForestCost.Binary r ∧ ForestCost.Width r (h + 1) ∧ ∀ (d : ℕ), (∃ f, ForestCost.Covers r f) ↔ 2 ^ h ≤ d
+@ForestCost.binary_upper : ∀ {V : Type u_1} {h : ℕ} {r : V → V → Prop},
+  ForestCost.Height r h → ForestCost.Binary r → ∃ f, ForestCost.Covers r f
+@ForestCost.bit_cover : ∀ {V : Type u_1} {h : ℕ} {r : V → V → Prop},
+  ForestCost.Height r h → ForestCost.Binary r → ∃ f, ForestCost.Covers r f
+@ForestCost.charge : ∀ {V : Type u_1} (s : Finset V) (next : V → Finset V) (b : ℕ),
+  (∀ i ∈ s, (next i).card ≤ b) → (∀ a ∈ s, ∀ c ∈ s, a ≠ c → c ∈ next a ∨ a ∈ next c) → s.card ≤ 2 * b + 1
+@ForestCost.enlarge : ∀ {V : Type u_1} {r : V → V → Prop} {I : Type u_2} {J : Type u_3} (φ : I → J),
+  Function.Injective φ → ∀ {f : I → V → V → Prop}, ForestCost.Covers r f → ∃ g, ForestCost.Covers r g
+@ForestCost.few_bad : ∀ {V : Type u_1} [inst : Fintype V] {d h : ℕ} {S : List V → V → Finset (Fin d)},
+  ForestCost.Fork S h → ∀ (i : ℕ) (p : List V), p.length + i = h → (ForestCost.Bad S p i).card ≤ ForestCost.loss d i
+@ForestCost.height_free : ∀ {V : Type u_1} [Fintype V] (r : V → V → Prop) {k : ℕ},
+  0 < k →
+    (∀ (x : V), ¬r x x) →
+      (∀ (x y : V), Relation.ReflTransGen r x y → Relation.ReflTransGen r y x → x = y) →
+        ForestCost.Width r k → ∃ f, ForestCost.Covers r f
+ForestCost.limit : ℕ → ℕ
+ForestCost.limit_pos : ∀ (k : ℕ), 0 < ForestCost.limit k
+ForestCost.loss : ℕ → ℕ → ℕ
+@ForestCost.palette_bound : ∀ {V : Type u_1} [inst : Fintype V] {d h : ℕ} {S : List V → V → Finset (Fin d)},
+  ForestCost.Fork S h → ForestCost.loss d h < Fintype.card V → 2 ^ h ≤ d
+@ForestCost.union_cap : ∀ {I : Type u_1} {A : Type u_2} [inst : DecidableEq A] (s : Finset I) (f : I → Finset A)
+  (b : ℕ), (∀ i ∈ s, (f i).card ≤ b) → (s.biUnion f).card ≤ s.card * b
+@ForestCost.weaken : ∀ {V : Type u_1} {d n : ℕ} {r : V → V → Prop},
+  d ≤ n → (∃ f, ForestCost.Covers r f) → ∃ g, ForestCost.Covers r g
+@TwoForests.Active : {V : Type u_1} → [PartialOrder V] → V → V → Prop
+@TwoForests.Active.enlarge : ∀ {V : Type u_1} [inst : PartialOrder V] {x v y : V},
+  x ≤ v → TwoForests.Active v y → TwoForests.Active x y
+@TwoForests.Apart : {V : Type u_1} → [PartialOrder V] → V → V → Prop
+@TwoForests.Apart.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {a b : V}, TwoForests.Apart a b → TwoForests.Apart b a
+@TwoForests.Both : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → Prop
+@TwoForests.Both.on_color : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V} [Fintype V],
+  TwoForests.Both d x y → ∀ (b : Bool), TwoForests.On d b x y
+@TwoForests.Both.path : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V} (b : Bool),
+  TwoForests.Both d x y → Relation.ReflTransGen (TwoForests.Edge d b) x y
+@TwoForests.Both.prefix : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y t : V} {b : Bool},
+  TwoForests.Both d x t → Relation.ReflTransGen (TwoForests.Edge d b) x y → y ≤ t → TwoForests.Both d x y
+@TwoForests.Both.same : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V}, TwoForests.Both d x y → TwoForests.Together d x y
+@TwoForests.BothEdge : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → Prop
+@TwoForests.Candidate : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → V → Prop
+@TwoForests.Candidate.common : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y r : V}, TwoForests.Candidate d x y r → x ≤ r ∧ y ≤ r
+@TwoForests.Canonical : {V : Type u_1} →
+  [inst : PartialOrder V] → {K : Type u_2} → [inst_1 : LinearOrder K] → TwoForests.Priority V K → V → (V → Bool) → Prop
+@TwoForests.Connected : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Connected.back : ∀ {V : Type u_1} [inst : PartialOrder V] {x a b : V},
+  TwoForests.Connected x a b → TwoForests.Connected x b a
+@TwoForests.Connected.enlarge : ∀ {V : Type u_1} [inst : PartialOrder V] {x v a b : V},
+  x ≤ v → TwoForests.Connected v a b → TwoForests.Connected x a b
+@TwoForests.Connected.inside : ∀ {V : Type u_1} [inst : PartialOrder V] {x a b : V},
+  x ≤ a → TwoForests.Connected x a b → x ≤ b
+@TwoForests.Cross : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → V → Prop
+@TwoForests.Cross.common : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y r : V}, TwoForests.Cross d x y r → x ≤ r ∧ y ≤ r
+@TwoForests.Cross.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y u v : V},
+  TwoForests.Cross d x y u → TwoForests.Cross d x y v → u = v
+@TwoForests.Edge : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} →
+      [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → Bool → V → V → Prop
+@TwoForests.Entry : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} →
+      [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → Bool → V → V → V → Prop
+@TwoForests.Entry.to_shared : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x u v a : V} {b : Bool} [Fintype V],
+  TwoForests.Entry d b x a u → TwoForests.On d b x v → TwoForests.Together d v a → TwoForests.Both d u v
+@TwoForests.Entry.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x u v a : V} {b : Bool},
+  TwoForests.Entry d b x a u → TwoForests.Entry d b x a v → u = v
+@TwoForests.Fork : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Fork.link : ∀ {V : Type u_1} [inst : PartialOrder V] {x p q : V},
+  TwoForests.Fork x p q → TwoForests.Link x p q
+@TwoForests.Fork.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {x p q : V},
+  TwoForests.Fork x p q → TwoForests.Fork x q p
+@TwoForests.Highest : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Hub : {V : Type u_1} →
+  [inst : PartialOrder V] → {K : Type u_2} → [inst_1 : LinearOrder K] → TwoForests.Priority V K → V → V → V → Prop
+@TwoForests.Hub.move : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] {x a b r : V}
+  {p : TwoForests.Priority V K}, TwoForests.Hub p x a r → TwoForests.Connected x a b → TwoForests.Hub p x b r
+@TwoForests.Hub.stable : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x v a b r : V} {p : TwoForests.Priority V K},
+  TwoForests.Hub p v a r → TwoForests.Narrow x → x ≤ v → TwoForests.Link v a b → TwoForests.Hub p x a r
+@TwoForests.Hub.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] {x a b r : V}
+  {p : TwoForests.Priority V K}, TwoForests.Hub p x a r → TwoForests.Hub p x a b → r = b
+@TwoForests.Induces : {V : Type u_1} → [PartialOrder V] → (V → V → Prop) → Prop
+@TwoForests.Join : {V : Type u_1} → [PartialOrder V] → (V → V → Prop) → V → V → V → Prop
+@TwoForests.Join.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {x y a : V} {rel : V → V → Prop},
+  TwoForests.Join rel x y a → TwoForests.Join rel y x a
+@TwoForests.Join.unique : ∀ {V : Type u_1} [inst : PartialOrder V] {x y a r : V} {rel : V → V → Prop},
+  TwoForests.Join rel x y a → TwoForests.Join rel x y r → a = r
+@TwoForests.Link : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Link.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {x a b : V},
+  TwoForests.Link x a b → TwoForests.Link x b a
+TwoForests.LocalTwo : (V : Type u_1) → [PartialOrder V] → Prop
+@TwoForests.Lowest : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Lowest.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {x y r : V},
+  TwoForests.Lowest x y r → TwoForests.Lowest y x r
+@TwoForests.Narrow : {V : Type u_1} → [PartialOrder V] → V → Prop
+@TwoForests.On : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} →
+      [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → Bool → V → V → Prop
+@TwoForests.On.both_iff : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {x y : V} (d : TwoForests.Painting p),
+  x ≤ y → (TwoForests.On d false x y ∧ TwoForests.On d true x y ↔ ¬TwoForests.Active x y)
+@TwoForests.On.chain : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y z : V} {b : Bool},
+  TwoForests.On d b x y → TwoForests.On d b x z → y ≤ z ∨ z ≤ y
+@TwoForests.On.concat : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x v y : V} {b : Bool} [Fintype V],
+  TwoForests.On d b x v → TwoForests.On d b v y → TwoForests.On d b x y
+@TwoForests.On.cover : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {x y : V} (d : TwoForests.Painting p),
+  x ≤ y → TwoForests.On d false x y ∨ TwoForests.On d true x y
+@TwoForests.On.flip : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y z : V} {b : Bool},
+  TwoForests.On d b x y → TwoForests.Link x y z → TwoForests.On d (!b) x z
+@TwoForests.On.self : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} (d : TwoForests.Painting p) (b : Bool) (x : V), TwoForests.On d b x x
+@TwoForests.On.suffix : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x v y : V} {b : Bool} [Fintype V],
+  TwoForests.On d b x v → (TwoForests.On d b v y ↔ TwoForests.On d b x y ∧ v ≤ y)
+@TwoForests.Painting : {V : Type u_1} →
+  [inst : PartialOrder V] → {K : Type u_2} → [inst_1 : LinearOrder K] → TwoForests.Priority V K → Type u_1
+@TwoForests.Parents : {V : Type u_1} → [PartialOrder V] → (V → V → Prop) → Prop
+@TwoForests.Parents.chain : ∀ {V : Type u_1} [inst : PartialOrder V] {x y z : V} {r : V → V → Prop},
+  TwoForests.Parents r → Relation.ReflTransGen r x y → Relation.ReflTransGen r x z → y ≤ z ∨ z ≤ y
+@TwoForests.Parents.path_le : ∀ {V : Type u_1} [inst : PartialOrder V] {x y : V} {r : V → V → Prop},
+  TwoForests.Parents r → Relation.ReflTransGen r x y → x ≤ y
+TwoForests.Paths : (V : Type u_1) → [PartialOrder V] → Type u_1
+@TwoForests.Paths.exact_test : ∀ {V : Type u_1} [inst : PartialOrder V] [Fintype V] (f : TwoForests.Paths V) (p q : V),
+  f.feasible p q ↔ f.test true p q ∧ f.test false q p
+@TwoForests.Paths.feasible : {V : Type u_1} → [inst : PartialOrder V] → TwoForests.Paths V → V → V → Prop
+@TwoForests.Paths.first : {V : Type u_1} → [inst : PartialOrder V] → TwoForests.Paths V → Bool → V → V → Prop
+@TwoForests.Paths.first_unique : ∀ {V : Type u_1} [inst : PartialOrder V] {f : TwoForests.Paths V} {b : Bool}
+  {p a u : V}, f.first b p a → f.first b p u → a = u
+@TwoForests.Paths.missing : {V : Type u_1} → [inst : PartialOrder V] → TwoForests.Paths V → Bool → V → V → Prop
+@TwoForests.Paths.missing_first : ∀ {V : Type u_1} [inst : PartialOrder V] {f : TwoForests.Paths V} {b : Bool} {p u : V}
+  [Fintype V], f.missing b p u → ∃ a, f.first b p a
+@TwoForests.Paths.test : {V : Type u_1} → [inst : PartialOrder V] → TwoForests.Paths V → Bool → V → V → Prop
+@TwoForests.Paths.test_all : ∀ {V : Type u_1} [inst : PartialOrder V] {f : TwoForests.Paths V} {b : Bool} {p q u : V}
+  [Fintype V], f.test b p q → f.missing b p u → f.seen b q u
+TwoForests.Priority : (V : Type u_1) → [PartialOrder V] → (K : Type u_2) → [LinearOrder K] → Type (max u_1 u_2)
+@TwoForests.Private : {V : Type u_1} → [PartialOrder V] → V → V → V → Prop
+@TwoForests.Private.cross : ∀ {V : Type u_1} [inst : PartialOrder V] {p q u v : V},
+  TwoForests.Private p q u → TwoForests.Private q p v → TwoForests.Apart u v
+@TwoForests.Proper : {V : Type u_1} → [PartialOrder V] → (V → Prop) → (V → Bool) → Prop
+@TwoForests.Represents : {V : Type u_1} → [PartialOrder V] → (Bool → V → V → Prop) → Prop
+@TwoForests.Selected : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → V → Prop
+@TwoForests.Tie : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} →
+      [inst_1 : LinearOrder K] → {k : TwoForests.Priority V K} → [Fintype V] → TwoForests.Painting k → V → V → Prop
+@TwoForests.Tie.before : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q u v : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Private p q u → p ≤ v → q ≤ v → u ≤ v
+@TwoForests.Tie.both : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q u : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Private p q u → TwoForests.On d false p u ∧ TwoForests.On d true p u
+@TwoForests.Tie.child : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q v a : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q →
+    TwoForests.Join (TwoForests.On d false) p q a →
+      TwoForests.On d false p v → TwoForests.Edge d false v a → TwoForests.Highest p q v
+@TwoForests.Tie.colors : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q v : V} {b : Bool} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → q ≤ v → TwoForests.On d b p v → TwoForests.On d b q v
+@TwoForests.Tie.component : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {x p q u : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q →
+    TwoForests.Fork x p q → TwoForests.Connected x p u → TwoForests.Private p q u ∨ TwoForests.Private q p u
+@TwoForests.Tie.earliest : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {x p q u v : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q →
+    TwoForests.Fork x p q →
+      TwoForests.Highest p q u → TwoForests.Highest q p v → k.key v ≤ k.key u → TwoForests.On d false x p
+@TwoForests.Tie.links : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q u v : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Link p u v → TwoForests.Link q u v
+@TwoForests.Tie.old : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q u v : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Link p u v → q ≤ u
+@TwoForests.Tie.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Tie d q p
+@TwoForests.Tie.walk : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {p q u v : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q → TwoForests.Connected p u v → TwoForests.Connected q u v
+@TwoForests.Together : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} → [inst_1 : LinearOrder K] → {p : TwoForests.Priority V K} → TwoForests.Painting p → V → V → Prop
+@TwoForests.Together.join : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y z : V},
+  TwoForests.Together d x y → TwoForests.Together d y z → TwoForests.Together d x z
+@TwoForests.Together.rev : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V},
+  TwoForests.Together d x y → TwoForests.Together d y x
+@TwoForests.Together.segment : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V} {b : Bool},
+  TwoForests.Together d x y → Relation.ReflTransGen (TwoForests.Edge d b) x y → TwoForests.Both d x y
+@TwoForests.actual_child : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x v : V} {b : Bool} [Fintype V] {arc : V → V → Prop},
+  TwoForests.Induces arc →
+    TwoForests.On d b x v →
+      x ≠ v → ∃ w, TwoForests.On d b x w ∧ TwoForests.Edge d b w v ∧ arc v w ∧ Relation.ReflTransGen arc w x
+@TwoForests.agrees : ∀ {V : Type u_1} [inst : PartialOrder V] {x a b : V} {c d : V → Bool},
+  TwoForests.Proper (fun x_1 => x ≤ x_1) c →
+    TwoForests.Proper (fun x_1 => x ≤ x_1) d → TwoForests.Connected x a b → c a = d a → c b = d b
+@TwoForests.below_join : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y a c r : V} [Fintype V],
+  TwoForests.Join (TwoForests.On d false) x y a →
+    TwoForests.On d false x r → y ≤ r → TwoForests.On d false r c → c < a → TwoForests.Both d r c
+@TwoForests.both_parents : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} (d : TwoForests.Painting p), TwoForests.Parents (TwoForests.BothEdge d)
+@TwoForests.canonical_exists : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  [Fintype V] (p : TwoForests.Priority V K) {x : V}, TwoForests.Narrow x → ∃ c, TwoForests.Canonical p x c
+@TwoForests.colors_equal : ∀ {a b z : Bool}, a ≠ z → b ≠ z → a = b
+@TwoForests.cover_is_arc : ∀ {V : Type u_1} [inst : PartialOrder V] {x y : V} {arc : V → V → Prop},
+  TwoForests.Induces arc → x ⋖ y → arc y x
+@TwoForests.cross_complete : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y a r : V} [Fintype V],
+  TwoForests.Join (TwoForests.On d false) x y a →
+    TwoForests.Lowest x y r →
+      TwoForests.On d false x r → TwoForests.On d true y r → ¬TwoForests.On d false y r → TwoForests.Cross d x y r
+@TwoForests.dag_two_forests : ∀ {V : Type u_1} [inst : PartialOrder V] {arc : V → V → Prop} [Fintype V],
+  TwoForests.Induces arc →
+    (TwoForests.LocalTwo V ↔
+      ∃ f,
+        (∀ (b : Bool), TwoForests.Parents (f b)) ∧
+          (∀ (b : Bool) (x y : V), f b x y → arc y x) ∧
+            ∀ (x y : V), Relation.ReflTransGen arc y x ↔ ∃ b, Relation.ReflTransGen (f b) x y)
+@TwoForests.entry_exists : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x v a : V} {b : Bool} [Fintype V],
+  TwoForests.On d b x v → TwoForests.Together d v a → ∃ u, TwoForests.Entry d b x a u
+@TwoForests.fork_record : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {x p q : V} {b : Bool} [inst_2 : Fintype V],
+  TwoForests.Fork x p q → TwoForests.On d b x p → (TwoForests.previous d).first b x p
+@TwoForests.four_candidates : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {x y r : V} [Fintype V] [OrderTop V] (d : TwoForests.Painting p),
+  TwoForests.Lowest x y r → TwoForests.Candidate d x y r
+@TwoForests.hub_exists : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] [Fintype V]
+  (p : TwoForests.Priority V K) (x a : V), ∃ r, TwoForests.Hub p x a r
+@TwoForests.inherit_record : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {x p u : V} [inst_2 : Fintype V],
+  x ⋖ p →
+    (∀ (w : V), x < w → p ≤ w) →
+      ∀ (d : TwoForests.Painting k) (b : Bool),
+        (TwoForests.previous d).first b x u ↔ (TwoForests.previous d).first b p u
+@TwoForests.lca_index : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} [Fintype V] [OrderTop V] {arc : V → V → Prop},
+  TwoForests.Induces arc →
+    ∀ (d : TwoForests.Painting p) (x y r : V),
+      TwoForests.Selected d x y r ↔
+        Relation.ReflTransGen arc r x ∧
+          Relation.ReflTransGen arc r y ∧
+            (∀ (z : V),
+                Relation.ReflTransGen arc z x → Relation.ReflTransGen arc z y → Relation.ReflTransGen arc r z → z = r) ∧
+              ∀ (a : V),
+                a = x ∨ a = y →
+                  a ≠ r →
+                    ∃ b w,
+                      Relation.ReflTransGen (TwoForests.Edge d b) a w ∧
+                        TwoForests.Edge d b w r ∧ arc r w ∧ Relation.ReflTransGen arc w a
+@TwoForests.minimal_below : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] {x y a : V}
+  [Fintype V] (q : TwoForests.Priority V K), x ≤ a → y ≤ a → ∃ r, TwoForests.Lowest x y r ∧ r ≤ a
+@TwoForests.natural_assignment : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {x p q : V} [inst_2 : Fintype V],
+  TwoForests.Fork x p q → TwoForests.On d false x p → (TwoForests.previous d).feasible p q
+@TwoForests.necessary : ∀ {V : Type u_1} [inst : PartialOrder V] (f : Bool → V → V → Prop),
+  (∀ (b : Bool), TwoForests.Parents (f b)) → TwoForests.Represents f → TwoForests.LocalTwo V
+@TwoForests.next_edge : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {b : Bool} {x y : V} [Fintype V],
+  TwoForests.On d b x y → x < y → ∃ v, TwoForests.Edge d b x v ∧ v ≤ y
+@TwoForests.no_skip : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {b : Bool} {x y z : V},
+  TwoForests.On d b x y → x < z → z < y → ∃ w, TwoForests.On d b x w ∧ x < w ∧ w < y
+@TwoForests.one_parent : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {x p : V},
+  x ⋖ p → (∀ (w : V), x < w → p ≤ w) → ∀ (d : TwoForests.Painting k) (b : Bool), TwoForests.On d b x p
+@TwoForests.paint_cone : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] [Fintype V]
+  (p : TwoForests.Priority V K) {x : V}, TwoForests.Narrow x → ∃ c, TwoForests.Proper (fun x_1 => x ≤ x_1) c
+@TwoForests.paint_finset : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  (p : TwoForests.Priority V K) {x : V},
+  TwoForests.Narrow x → ∀ (s : Finset V), (∀ u ∈ s, x ≤ u) → ∃ c, TwoForests.Proper (fun x => x ∈ s) c
+@TwoForests.painting_exists : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  [Fintype V] (p : TwoForests.Priority V K), TwoForests.LocalTwo V → Nonempty (TwoForests.Painting p)
+@TwoForests.parents : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} (d : TwoForests.Painting p) (b : Bool), TwoForests.Parents (TwoForests.Edge d b)
+@TwoForests.path_iff : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {b : Bool} {x y : V} [Fintype V],
+  Relation.ReflTransGen (TwoForests.Edge d b) x y ↔ TwoForests.On d b x y
+@TwoForests.previous : {V : Type u_1} →
+  [inst : PartialOrder V] →
+    {K : Type u_2} →
+      [inst_1 : LinearOrder K] →
+        {k : TwoForests.Priority V K} → [Fintype V] → TwoForests.Painting k → TwoForests.Paths V
+@TwoForests.red_child_unique : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x z a c : V} {b : Bool},
+  TwoForests.Edge d b c a → TwoForests.Edge d b z a → TwoForests.On d b x c → TwoForests.On d b x z → c = z
+@TwoForests.red_root : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} [Fintype V] [OrderTop V] (d : TwoForests.Painting p) (x y : V),
+  ∃ a, TwoForests.Join (TwoForests.On d false) x y a
+@TwoForests.representation : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} [Fintype V] (d : TwoForests.Painting p), TwoForests.Represents (TwoForests.Edge d)
+@TwoForests.selected_iff : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {x y r : V} [Fintype V] [OrderTop V] (d : TwoForests.Painting p),
+  TwoForests.Selected d x y r ↔ TwoForests.Lowest x y r
+@TwoForests.shared_neighbor : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x v y z : V} {b : Bool},
+  TwoForests.On d b x v → v ≤ y → TwoForests.Link x y z → ¬v ≤ z → d.color x y = b
+@TwoForests.shared_of_prefix : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y : V} [Fintype V],
+  Relation.ReflTransGen (TwoForests.Edge d false) x y →
+    (∀ (z : V), TwoForests.On d false x z → z ≤ y → TwoForests.On d true x z) → TwoForests.Both d x y
+@TwoForests.single_hit : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {p : TwoForests.Priority V K} {d : TwoForests.Painting p} {x y r : V} {b : Bool},
+  TwoForests.Lowest x y r → TwoForests.On d b x r → TwoForests.On d b y r → TwoForests.Join (TwoForests.On d b) x y r
+TwoForests.somePriority : (V : Type u_1) → [inst : PartialOrder V] → TwoForests.Priority V (LinearExtension V)
+@TwoForests.stable_color : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {x v a b : V} {p : TwoForests.Priority V K} [Fintype V] {c d : V → Bool},
+  TwoForests.Canonical p x c →
+    TwoForests.Canonical p v d → TwoForests.Narrow x → x ≤ v → TwoForests.Link v a b → c a = d a
+@TwoForests.tie_rule : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K]
+  {k : TwoForests.Priority V K} {d : TwoForests.Painting k} {x p q u v a : V} [inst_2 : Fintype V],
+  TwoForests.Tie d p q →
+    TwoForests.Fork x p q →
+      TwoForests.Join (TwoForests.On d false) p q a →
+        TwoForests.On d false p u →
+          TwoForests.On d false q v →
+            TwoForests.Edge d false u a → TwoForests.Edge d false v a → (TwoForests.On d false x p ↔ k.key v < k.key u)
+@TwoForests.tree_min : ∀ {V : Type u_1} [inst : PartialOrder V] {K : Type u_2} [inst_1 : LinearOrder K] {x y r : V}
+  [Fintype V] (q : TwoForests.Priority V K) {rel : V → V → Prop},
+  (∀ (u v : V), rel x u → rel x v → u ≤ v ∨ v ≤ u) → rel x r → rel y r → ∃ a, TwoForests.Join rel x y a
+@TwoForests.two_forests : ∀ {V : Type u_1} [inst : PartialOrder V] [Fintype V],
+  TwoForests.LocalTwo V ↔ ∃ f, (∀ (b : Bool), TwoForests.Parents (f b)) ∧ TwoForests.Represents f
+@TwoForests.walk_below : ∀ {V : Type u_1} [inst : PartialOrder V] {x v a b r : V},
+  TwoForests.Narrow x →
+    x ≤ v → TwoForests.Link v a b → TwoForests.Connected x a r → ∃ y, TwoForests.Connected v a y ∧ r ≤ y

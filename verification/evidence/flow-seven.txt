@@ -1,0 +1,2 @@
+n=7 radix=2 all graphs=2097152 updates=102760448 points=719323136 flows=12118080
+PASS
