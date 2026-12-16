@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it and specify the commit you used.
+  For mathematical results, please cite the relevant preprint in papers.bib.
+title: "Single-source mincuts and forest covers of DAGs"
+type: software
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+repository-code: "https://github.com/astandrik/fast-mincuts"
+license: MIT
+abstract: >-
+  C++ and Python implementations, Lean 4 proofs and verification scripts
+  for single-source mincut sensitivity queries and forest covers that
+  preserve reachability in directed acyclic graphs.
+keywords:
+  - graph algorithms
+  - minimum cuts
+  - reachability
+  - forest covers
+  - Lean 4
+references:
+  - type: unpublished
+    title: "Constant-time sensitivity queries for single-source mincuts in linear space"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    url: "https://www.alphaxiv.org/abs/2612.single-source-mincut-sensitivity-queries"
+  - type: unpublished
+    title: "How many forests preserve reachability in a DAG?"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    url: "https://www.alphaxiv.org/abs/2612.forests-dag-reachability"
